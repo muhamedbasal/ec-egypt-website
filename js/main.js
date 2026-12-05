@@ -281,15 +281,31 @@
 
   function buildWaLink(form) {
     var get = function (n) { var f = form.elements[n]; return f ? f.value.trim() : ""; };
-    var msg = "Hello Egyptian Canadian Company,%0A" +
-      "Name: " + encodeURIComponent(get("first_name") + " " + get("last_name")) + "%0A" +
-      "Email: " + encodeURIComponent(get("email")) + "%0A" +
-      "Tel: " + encodeURIComponent(get("tel")) + "%0A" +
-      "Product: " + encodeURIComponent(get("product")) + "%0A" +
-      "Quantity: " + encodeURIComponent(get("quantity")) + "%0A" +
-      "Destination: " + encodeURIComponent(get("destination")) + "%0A" +
-      "Message: " + encodeURIComponent(get("message"));
-    return "https://api.whatsapp.com/send?phone=" + WA_PHONE + "&text=" + msg;
+    var isArabic = document.documentElement.lang === "ar";
+    var labels = isArabic ? {
+      greeting: "مرحبًا، أود طلب عرض سعر من الشركة المصرية الكندية.",
+      name: "الاسم", email: "البريد الإلكتروني", tel: "الهاتف", product: "المنتج والرتبة",
+      quantity: "الكمية ووحدة القياس", destination: "مدينة التسليم",
+      lot: "مرجع العينة أو مواصفة الدفعة", message: "رسالة إضافية"
+    } : {
+      greeting: "Hello Egyptian Canadian Company, I would like to request a quote.",
+      name: "Name", email: "Email", tel: "Tel", product: "Product and grade",
+      quantity: "Quantity and unit", destination: "Delivery city",
+      lot: "Sample reference or lot specification", message: "Additional message"
+    };
+    var lines = [
+      labels.greeting,
+      labels.name + ": " + get("first_name") + " " + get("last_name"),
+      labels.product + ": " + get("product"),
+      labels.quantity + ": " + get("quantity"),
+      labels.destination + ": " + get("destination")
+    ];
+    [[labels.email, "email"], [labels.tel, "tel"], [labels.lot, "lot_specification"], [labels.message, "message"]]
+      .forEach(function (field) {
+        var value = get(field[1]);
+        if (value) lines.push(field[0] + ": " + value);
+      });
+    return "https://api.whatsapp.com/send?phone=" + WA_PHONE + "&text=" + encodeURIComponent(lines.join("\n"));
   }
 
   var waFallback = document.getElementById("wa-fallback");
