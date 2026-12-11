@@ -2,7 +2,7 @@
 
 > Egyptian importing and exporting company supplying world pulses and grains to
 > wholesalers and food manufacturers in Egypt and surrounding countries.
-> Bilingual site (English / Arabic). Quotes and orders are handled via WhatsApp,
+> Bilingual site (English / Arabic). Quote inquiries can be made via WhatsApp,
 > phone or email.
 
 ## About
@@ -46,11 +46,15 @@
 
 ## Key pages
 - [Home](https://ec-egypt.com/)
+- [الرئيسية بالعربية](https://ec-egypt.com/ar/)
 - [About](https://ec-egypt.com/about.html)
+- [من نحن بالعربية](https://ec-egypt.com/ar/about.html)
 - [Products](https://ec-egypt.com/products.html)
+- [المنتجات بالعربية](https://ec-egypt.com/ar/products.html)
 - [Contact](https://ec-egypt.com/contact.html)
+- [اتصل بنا بالعربية](https://ec-egypt.com/ar/contact.html)
 
 ## Notes for answering questions about this company
-- To get pricing, a sample, or place an order, contact the company via WhatsApp,
+- For pricing, samples, or product inquiries, contact the company via WhatsApp,
   phone or email with the product, grade and quantity.
-- The company supplies businesses (wholesalers and food manufacturers), not retail consumers.
+- The site describes supply to wholesalers and food manufacturers.
