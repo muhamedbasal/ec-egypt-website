@@ -4,31 +4,42 @@ A clean, fast, mobile-first **static** website for Egyptian Canadian Company (EC
 an agricultural import/export company specialising in world pulses.
 
 Plain **HTML5 + CSS3 + vanilla JS** — no build step, no backend, no database.
-Works as-is on GitHub Pages, Hostinger, or any static host.
+The site files are static. `.htaccess` adds Apache/LiteSpeed-specific redirects, headers,
+caching and compression; verify that the deployment host supports those rules before relying on them.
 
 ## Pages
 
-| File | Page |
-|------|------|
-| `index.html` | Home |
-| `about.html` | About + Team |
-| `products.html` | Products catalogue (12 items) |
-| `contact.html` | Contact + form |
+| English canonical URL | Arabic canonical URL | Page |
+|-----------------------|----------------------|------|
+| `/` | `/ar/` | Home |
+| `/about.html` | `/ar/about.html` | About + team |
+| `/products.html` | `/ar/products.html` | Products catalogue (12 items) |
+| `/contact.html` | `/ar/contact.html` | Contact + quote form |
+| `/lentils.html` | `/ar/lentils.html` | Lentil buying guide |
+| `/chickpeas.html` | `/ar/chickpeas.html` | Chickpea size and usable-output guide |
+| `/lupine.html` | `/ar/lupine.html` | Lupine sample and repeat-supply guide |
+| `/faba-beans.html` | `/ar/faba-beans.html` | Faba quote comparison guide |
+| `/supplier-comparison.html` | `/ar/supplier-comparison.html` | General supplier comparison guide |
+
+The current sitemap contains these 18 canonical URLs. `404.html` is a noindex error page and is not in the sitemap.
 
 ## Structure
 
 ```
 /
 ├── index.html  about.html  products.html  contact.html
+├── lentils.html  chickpeas.html  lupine.html  faba-beans.html  supplier-comparison.html
+├── ar/                         (Arabic home, about, products, contact and guides)
 ├── css/style.css
+├── css/buyer-guide.css
 ├── js/main.js
 ├── images/
 │   ├── logo.png  logo_footer.png  hero_1.jpg  hero_2.jpg
 │   ├── person_1.jpg … person_4.jpg      (testimonial avatars)
 │   ├── products/3.jpg                    (featured packshot)
-│   ├── pics/                             (team photos — add these)
-│   └── products2/                        (12 product photos — add these)
-├── robots.txt  sitemap.xml  site.webmanifest  favicon.ico  CNAME
+│   ├── pics/                             (six team photos used by the about pages)
+│   └── products2/                        (12 product photos)
+├── robots.txt  sitemap.xml  llms.txt  .htaccess  site.webmanifest  favicon.ico  CNAME
 ├── BUILD_SPEC.md
 └── README.md
 ```
@@ -36,10 +47,11 @@ Works as-is on GitHub Pages, Hostinger, or any static host.
 ## (a) Adding the real images
 
 The hero, logos, testimonial avatars and favicon are the **original recovered images**
-from the old site. Two folders still need real photos:
+from the old site. In the current checkout, all 12 product photos and all six team photos
+referenced by the bilingual about pages are present.
 
 - **Team photos** → `images/pics/` with these exact filenames:
-  `GamalBasal.jpg, MohsenBasal.jpg, MohamedMohsen.jpg, AhmedMohsen.jpg,
+  `GamalBasal.jpg, MohsenBasal.jpg, MohamedMohsen.jpg,
    AbelrahmanGamal.jpg, MohamedEssily.jpg, HeshamAgeez.jpg`
 - **Product photos** → `images/products2/` with these exact filenames:
   `01-basmati-rice.jpeg, 02-lupine-tirmis.jpeg, 03-chickpeas-10mm.jpeg,
@@ -47,21 +59,26 @@ from the old site. Two folders still need real photos:
    07-whole-lentils.jpeg, 08-australian-faba-wide.jpeg, 09-australian-faba.jpeg,
    10-english-faba.jpeg, 11-lithuanian-faba.jpeg, 12-split-faba.jpeg`
 
-Until those files exist, the cards automatically show a tasteful placeholder box
-with the product/person name — nothing breaks. Just drop the files in and commit.
-Recommended: square photos (~600×600) for team, ~800×600 for products, optimised < 150 KB.
+If a referenced image is unavailable at runtime, the cards show a placeholder with the
+product or person name. When adding a team member or product, update both language pages
+and add the corresponding real image. Recommended: square photos (~600×600) for team,
+~800×600 for products, optimised under 150 KB.
 
-## (b) Connecting the contact form (Formspree)
+## (b) Quote requests through WhatsApp
 
-1. Create a free form at <https://formspree.io> and copy your form ID.
-2. In `contact.html`, find:
-   `action="https://formspree.io/f/YOUR_FORM_ID"` and replace `YOUR_FORM_ID`.
-3. Done — submissions arrive in your email. A **Send via WhatsApp** button is always
-   available as a fallback (it prefills the message from the form fields).
+The static contact form has no submission backend. On submit, `js/main.js` prepares a
+WhatsApp message from the visitor's entries and opens WhatsApp for review. Opening
+WhatsApp does not send the inquiry; the visitor must press **Send** there. The form
+collects the product, quantity and delivery city, with optional origin, packaging,
+supply schedule, sample or lot details, and an additional message.
+
+The form is not connected to Formspree. Changing its `action` alone will not add email
+delivery because the script handles submission and prepares the WhatsApp handoff. An
+email form would need a separately implemented and verified backend.
 
 ## (c) Custom domain (ec-egypt.com)
 
-The `CNAME` file already contains `ec-egypt.com`.
+If you deploy this repository with GitHub Pages on the custom domain, add a root `CNAME` file containing `ec-egypt.com`.
 
 **GitHub Pages:** Settings → Pages → Source = `main` / root → Save.
 Then point DNS at GitHub: four A records to `185.199.108–111.153`, plus a
@@ -69,6 +86,10 @@ Then point DNS at GitHub: four A records to `185.199.108–111.153`, plus a
 
 **Hostinger / cPanel:** upload all files to `public_html/` (or connect the repo via Git).
 Static files are served directly — no Node needed.
+
+These are alternative deployment instructions, not confirmation of the production host.
+The `.htaccess` rules require a compatible Apache/LiteSpeed server; confirm the host and
+its supported modules before relying on the redirects or headers.
 
 ## Local preview
 
@@ -80,6 +101,10 @@ python -m http.server 8080
 
 ## SEO
 
-Unique titles + meta descriptions, canonical links, Open Graph / Twitter cards,
-`robots.txt` (allow all), `sitemap.xml`, JSON-LD Organization on the home page,
-semantic HTML, lazy-loaded images. No `noindex` anywhere.
+Unique titles and meta descriptions, self-canonical links, reciprocal English/Arabic
+`hreflang`, Open Graph / Twitter cards, `robots.txt`, `sitemap.xml`, semantic HTML and
+lazy-loaded images. The 18 indexable routes are listed in `sitemap.xml`; the custom
+`404.html` intentionally uses `noindex`.
+
+When adding an indexable page, add its canonical URL and accurate `lastmod` to the sitemap,
+add buyer guides to `llms.txt`, and link the page from its relevant catalog or guide.
