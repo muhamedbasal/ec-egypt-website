@@ -286,11 +286,15 @@
       greeting: "مرحبًا، أود طلب عرض سعر من الشركة المصرية الكندية.",
       name: "الاسم", email: "البريد الإلكتروني", tel: "الهاتف", product: "المنتج والرتبة",
       quantity: "الكمية ووحدة القياس", destination: "مدينة التسليم",
+      origin: "المنشأ المطلوب أو التفضيل", packaging: "التعبئة المطلوبة",
+      supplySchedule: "جدول التوريد المطلوب",
       lot: "مرجع العينة أو مواصفة الدفعة", message: "رسالة إضافية"
     } : {
       greeting: "Hello Egyptian Canadian Company, I would like to request a quote.",
       name: "Name", email: "Email", tel: "Tel", product: "Product and grade",
       quantity: "Quantity and unit", destination: "Delivery city",
+      origin: "Requested origin or preference", packaging: "Requested packaging",
+      supplySchedule: "Requested supply schedule",
       lot: "Sample reference or lot specification", message: "Additional message"
     };
     var lines = [
@@ -300,7 +304,7 @@
       labels.quantity + ": " + get("quantity"),
       labels.destination + ": " + get("destination")
     ];
-    [[labels.email, "email"], [labels.tel, "tel"], [labels.lot, "lot_specification"], [labels.message, "message"]]
+    [[labels.email, "email"], [labels.tel, "tel"], [labels.origin, "origin_preference"], [labels.packaging, "packaging"], [labels.supplySchedule, "supply_schedule"], [labels.lot, "lot_specification"], [labels.message, "message"]]
       .forEach(function (field) {
         var value = get(field[1]);
         if (value) lines.push(field[0] + ": " + value);

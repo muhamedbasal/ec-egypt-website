@@ -6,7 +6,7 @@
 <!-- EC-owned GA4 measurement is initialized by js/measurement.js after consent. -->
 
   <title>Contact Us | Egyptian Canadian Company</title>
-  <meta name="description" content="Request pulse and grain quotes with your product, quantity, delivery city, and sample or lot specification. Review your message in WhatsApp before sending.">
+  <meta name="description" content="Request wholesale pulse and grain quotes by product, quantity, delivery city, origin and packaging. Add sample or lot details, then review in WhatsApp.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://ec-egypt.com/contact.html">
   <link rel="alternate" hreflang="en" href="https://ec-egypt.com/contact.html">
@@ -17,7 +17,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Egyptian Canadian Company">
   <meta property="og:title" content="Contact Us | Egyptian Canadian Company">
-  <meta property="og:description" content="Request pulse and grain quotes with your product, quantity, delivery city, and sample or lot specification. Review your message in WhatsApp before sending.">
+  <meta property="og:description" content="Request wholesale pulse and grain quotes by product, quantity, delivery city, origin and packaging. Add sample or lot details, then review in WhatsApp.">
   <meta property="og:url" content="https://ec-egypt.com/contact.html">
   <meta property="og:image" content="https://ec-egypt.com/images/hero_1.jpg">
   <meta property="og:image:width" content="700">
@@ -26,7 +26,7 @@
   <meta property="og:locale:alternate" content="ar_EG">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Contact Us | Egyptian Canadian Company">
-  <meta name="twitter:description" content="Request pulse and grain quotes with your product, quantity, delivery city, and sample or lot specification. Review your message in WhatsApp before sending.">
+  <meta name="twitter:description" content="Request wholesale pulse and grain quotes by product, quantity, delivery city, origin and packaging. Add sample or lot details, then review in WhatsApp.">
   <meta name="twitter:image" content="https://ec-egypt.com/images/hero_1.jpg">
 
   <meta name="theme-color" content="#0E3B26">
@@ -131,7 +131,7 @@
       <div class="page-hero__bg"><img src="images/hero_1.jpg" alt="" width="700" height="467" fetchpriority="high"></div>
       <div class="container">
         <h1 data-en="Contact Us" data-ar="تواصل معنا">Contact Us</h1>
-        <p class="lead" data-en="Prepare a wholesale quote request with the product, quantity, delivery city, and any lot specification you want us to confirm. Review it in WhatsApp before sending." data-ar="جهّز طلب عرض سعر بالجملة بذكر المنتج والكمية ومدينة التسليم ومواصفة الدفعة المطلوب تأكيدها. راجع الرسالة في واتساب قبل الإرسال.">Prepare a wholesale quote request with the product, quantity, delivery city, and any lot specification you want us to confirm. Review it in WhatsApp before sending.</p>
+        <p class="lead" data-en="Prepare a wholesale quote request with product, quantity, delivery city, origin preference, packaging, and any sample or lot details you want confirmed. Review the message in WhatsApp before sending." data-ar="جهّز طلب عرض سعر بالجملة بذكر المنتج والكمية ومدينة التسليم وتفضيل المنشأ والتعبئة وبيانات العينة أو الدفعة المطلوب تأكيدها. راجع الرسالة في واتساب قبل إرسالها.">Prepare a wholesale quote request with product, quantity, delivery city, origin preference, packaging, and any sample or lot details you want confirmed. Review the message in WhatsApp before sending.</p>
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="/" data-en="Home" data-ar="الرئيسية">Home</a> <span aria-hidden="true">/</span> <span data-en="Contact" data-ar="تواصل معنا">Contact</span>
         </nav>
@@ -174,10 +174,27 @@
               <div class="field"><label for="quantity" data-en="Quantity and unit (required)" data-ar="الكمية ووحدة القياس (مطلوب)">Quantity and unit (required)</label><input id="quantity" name="quantity" type="text" maxlength="100" aria-describedby="quantity-help" required><p id="quantity-help" style="color:var(--muted);font-size:.875rem;margin:6px 0 0;" data-en="Enter the weight in kg or tonnes. For bags, include the number of bags and the weight per bag." data-ar="اكتب الوزن بالكيلوجرام أو الطن. عند الطلب بالأكياس، اذكر عدد الأكياس ووزن الكيس الواحد.">Enter the weight in kg or tonnes. For bags, include the number of bags and the weight per bag.</p></div>
             </div>
             <div class="field"><label for="destination" data-en="Delivery city (country for international requests) (required)" data-ar="مدينة التسليم (تضاف الدولة للطلبات الدولية) (مطلوب)">Delivery city (country for international requests) (required)</label><input id="destination" name="destination" type="text" maxlength="160" required></div>
+            <div class="row">
+              <div class="field">
+                <label for="origin_preference" data-en="Requested origin or origin preference (optional)" data-ar="المنشأ المطلوب أو التفضيل (اختياري)">Requested origin or origin preference (optional)</label>
+                <input id="origin_preference" name="origin_preference" type="text" maxlength="120" aria-describedby="origin-preference-help">
+                <p id="origin-preference-help" style="color:var(--muted);font-size:.875rem;margin:6px 0 0;" data-en="If origin is required, state it; write “open to alternatives” if another origin may be considered. Confirm each offered lot in writing." data-ar="إذا كان المنشأ شرطًا، اذكره؛ واكتب «منفتح على البدائل» إن كنت تقبل بحث منشأ آخر. اطلب تأكيد منشأ كل دفعة كتابةً.">If origin is required, state it; write “open to alternatives” if another origin may be considered. Confirm each offered lot in writing.</p>
+              </div>
+              <div class="field">
+                <label for="packaging" data-en="Requested packaging (optional)" data-ar="التعبئة المطلوبة (اختياري)">Requested packaging (optional)</label>
+                <input id="packaging" name="packaging" type="text" maxlength="120" aria-describedby="packaging-help">
+                <p id="packaging-help" style="color:var(--muted);font-size:.875rem;margin:6px 0 0;" data-en="State bags or bulk, plus net weight per bag if relevant. Confirm packaging for the offered lot." data-ar="اذكر أكياسًا أو سائبًا، والوزن الصافي للكيس إن كان مناسبًا. تؤكد التعبئة للدفعة المعروضة.">State bags or bulk, plus net weight per bag if relevant. Confirm packaging for the offered lot.</p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="supply_schedule" data-en="Requested supply schedule (optional)" data-ar="جدول التوريد المطلوب (اختياري)">Requested supply schedule (optional)</label>
+              <textarea id="supply_schedule" name="supply_schedule" rows="2" maxlength="500" aria-describedby="supply-schedule-help"></textarea>
+              <p id="supply-schedule-help" style="color:var(--muted);font-size:.875rem;margin:6px 0 0;" data-en="For recurring batches, add the preferred frequency and target start. Availability and terms are confirmed per inquiry." data-ar="للدفعات المتكررة، اذكر معدل التوريد وموعد البدء المطلوب. تؤكد الشركة التوافر والشروط لكل استفسار.">For recurring batches, add the preferred frequency and target start. Availability and terms are confirmed per inquiry.</p>
+            </div>
             <div class="field">
               <label for="lot_specification" data-en="Sample reference or lot specification (optional)" data-ar="مرجع العينة أو مواصفة الدفعة (اختياري)">Sample reference or lot specification (optional)</label>
               <textarea id="lot_specification" name="lot_specification" rows="4" maxlength="1200" aria-describedby="lot-spec-help"></textarea>
-              <p id="lot-spec-help" style="color:var(--muted);font-size:.875rem;margin:6px 0 0;" data-en="Add a sample or lot reference, requested size or origin, or measurable acceptance criteria. Requirements are confirmed for each quoted lot." data-ar="أضف مرجع العينة أو اللوط، أو الحجم أو المنشأ المطلوب، أو حدود قبول قابلة للقياس. تؤكد الشركة ما ينطبق على الدفعة المعروضة.">Add a sample or lot reference, requested size or origin, or measurable acceptance criteria. Requirements are confirmed for each quoted lot.</p>
+              <p id="lot-spec-help" style="color:var(--muted);font-size:.875rem;margin:6px 0 0;" data-en="Add a sample or lot reference, requested size, or measurable acceptance criteria. Ask for applicable points to be confirmed in writing for the offered lot." data-ar="أضف مرجع العينة أو اللوط، أو الحجم المطلوب، أو حدود قبول قابلة للقياس. اطلب تأكيد ما ينطبق على الدفعة المعروضة كتابةً.">Add a sample or lot reference, requested size, or measurable acceptance criteria. Ask for applicable points to be confirmed in writing for the offered lot.</p>
             </div>
             <div class="field">
               <label for="message" data-en="Message (optional)" data-ar="الرسالة (اختياري)">Message (optional)</label>
@@ -276,6 +293,6 @@
   <script>(function(){if(!localStorage.getItem('ck_ack')){var b=document.getElementById('ck-banner');if(b)b.style.display='flex';}})();</script>
 
   <script src="js/measurement.js" defer></script>
-  <script src="js/main.js?v=20261205-quote" defer></script>
+  <script src="js/main.js?v=20261211-origin-packaging" defer></script>
 </body>
 </html>
