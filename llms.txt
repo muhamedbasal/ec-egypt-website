@@ -21,11 +21,19 @@
 - See: [Products](https://ec-egypt.com/products.html)
 
 ## Buying guides
-- [Chickpeas for whole servings or hummus: size and usable-output guide](https://ec-egypt.com/chickpeas.html)
-- [دليل شراء الحمص: المقاس والناتج المقبول للتقديم والمهروس](https://ec-egypt.com/ar/chickpeas.html)
-- [Whole and split lentils: sample and quote checklist](https://ec-egypt.com/lentils.html)
-- [دليل شراء العدس بجبة والمجروش](https://ec-egypt.com/ar/lentils.html)
+- [Chickpea size, usable-output and net-tonne quote guide](https://ec-egypt.com/chickpeas.html#chickpea-price-normalization)
+- [دليل مقاس الحمص والناتج المقبول ومقارنة سعر الطن الصافي](https://ec-egypt.com/ar/chickpeas.html#chickpea-price-normalization)
+- [Whole and split lentils: sample, quote and net-tonne comparison checklist](https://ec-egypt.com/lentils.html#lentil-cost-normalization)
+- [قائمة مقارنة عينات وعروض العدس بجبة والمجروش حسب الطن الصافي](https://ec-egypt.com/ar/lentils.html#lentil-cost-normalization)
 
+- [Lupine wholesale: sample, lot and repeat-supply checklist](https://ec-egypt.com/lupine.html)
+- [دليل شراء الترمس بالجملة: العينة والدفعة والتوريد المتكرر](https://ec-egypt.com/ar/lupine.html)
+- [Compare faba offers, sorting and monthly delivery schedules](https://ec-egypt.com/faba-beans.html#faba-monthly-schedule)
+- [قارن عروض الفول والفرز وجدول التوريد الشهري](https://ec-egypt.com/ar/faba-beans.html#faba-monthly-schedule)
+- [Basmati rice: a checklist for comparing wholesale offers](https://ec-egypt.com/products.html#basmati-rice-buyer-guide)
+- [الأرز البسمتي: قائمة لمقارنة عروض الجملة](https://ec-egypt.com/ar/products.html#basmati-rice-buyer-guide)
+- [Compare pulse suppliers for a small food factory](https://ec-egypt.com/supplier-comparison.html)
+- [كيف تقارن موردي البقوليات لمصنع صغير؟](https://ec-egypt.com/ar/supplier-comparison.html)
 - [Wholesale faba bean receiving record](https://ec-egypt.com/products.html#faba-lot-receiving)
 - [سجل استلام دفعة الفول بالجملة](https://ec-egypt.com/ar/products.html#faba-lot-receiving)
 
