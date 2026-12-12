@@ -60,3 +60,6 @@
 
 ## 2026-11-18 — مرشح مثال قرار شراء الحمص
 توسعة الدليل الحالي باللغتين بمثال حسابي افتراضي ومقارنة سعر التعادل وحساسية تكرار المردود وسجل اعتماد. الورقة المنشورة توفر الحقول الفارغة؛ الإضافة تشرح الحساب وتغير الترتيب بالأرقام. لا أسعار أو مردود فعلي منسوب للشركة. أساس العمل origin/main 16c1bde مع حفظ main المحلي 3196632. حزمة ثانية مرشحة لأسبوع 14–20 نوفمبر، تحسب بعد النشر المتحقق. المتابعة بعد النشر 7/14/28 يومًا، دون ادعاء أثر مبيعات.
+
+
+2026-12-12 REVIEWER_RECOVERY: integrated saved968d69c mobile drawer fix on current72a60e2; versioned all shared stylesheet consumers for the existing cache policy. Browser and publication evidence maintained in Growth-Control and reviewer receipt. No forms sent.
