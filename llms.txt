@@ -7,9 +7,10 @@
 
 ## About
 - Name: Egyptian Canadian Company (also known as EC, ECC)
-- Business: import and export of pulses and food commodities; supply to wholesale and food manufacture
+- Business: agricultural food trading — import and export of pulses and food commodities; supply to wholesale and food manufacture (distinct from unrelated non-food entities)
 - Service area: Egypt and surrounding countries
 - Languages: English and Arabic
+- Arabic summary: [llms-ar.txt](https://ec-egypt.com/llms-ar.txt)
 - Handles export documentation on behalf of customers
 
 ## Products
