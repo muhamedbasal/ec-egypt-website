@@ -315,7 +315,11 @@
   var waFallback = document.getElementById("wa-fallback");
   if (waFallback && contactForm) {
     waFallback.addEventListener("click", function (e) {
-      if (!contactForm.reportValidity()) { e.preventDefault(); return; }
+      if (!contactForm.reportValidity()) {
+        e.preventDefault();
+        if (window.ecTrack) window.ecTrack("rfq_form_validation_error", "contact_form", { request_kind: "quote" });
+        return;
+      }
       waFallback.href = buildWaLink(contactForm);
     });
   }
@@ -324,10 +328,26 @@
   if (contactForm && contactForm.getAttribute("data-delivery") === "whatsapp") {
     var submitButton = contactForm.querySelector('button[type="submit"]');
     if (submitButton) submitButton.disabled = false;
+    contactForm.addEventListener("invalid", function () {
+      if (window.ecTrack) window.ecTrack("rfq_form_validation_error", "contact_form", { request_kind: "quote" });
+    }, true);
     contactForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (!contactForm.reportValidity()) return;
-      if (window.ecTrack) window.ecTrack("rfq_whatsapp_handoff", "contact_form");
+      if (!contactForm.reportValidity()) {
+        if (window.ecTrack) window.ecTrack("rfq_form_validation_error", "contact_form", { request_kind: "quote" });
+        return;
+      }
+      var lotField = contactForm.elements["lot_specification"] || contactForm.elements["lot"];
+      var hasSample = Boolean(lotField && lotField.value && lotField.value.trim());
+      var requestKind = hasSample ? "sample" : "quote";
+      if (window.ecTrack) {
+        window.ecTrack("quote_request_submit", "contact_form", { request_kind: requestKind });
+        window.ecTrack("generate_lead", "contact_form", { request_kind: requestKind });
+        window.ecTrack("rfq_whatsapp_handoff", "contact_form", { request_kind: requestKind });
+        if (hasSample) {
+          window.ecTrack("sample_request_click", "contact_form", { request_kind: "sample" });
+        }
+      }
       window.location.assign(buildWaLink(contactForm));
     });
   }

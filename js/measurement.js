@@ -106,9 +106,30 @@
     "contact_phone_click",
     "contact_email_click",
     "rfq_form_start",
+    "rfq_form_validation_error",
+    "quote_request_submit",
+    "generate_lead",
     "rfq_whatsapp_handoff",
     "sample_request_click"
   ];
+  var rfqStartKey = "ec_rfq_form_start";
+  var rfqFormStarted = false;
+
+  function hasRfqStarted() {
+    if (rfqFormStarted) return true;
+    try {
+      return window.sessionStorage.getItem(rfqStartKey) === "1";
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function markRfqStarted() {
+    rfqFormStarted = true;
+    try {
+      window.sessionStorage.setItem(rfqStartKey, "1");
+    } catch (_) {}
+  }
 
   window.ecTrack = function (eventName, location, extraParams) {
     if (allowed.indexOf(eventName) === -1) return;
@@ -125,6 +146,9 @@
       contact_location: loc,
       site_host: window.location.hostname || "ec-egypt.com"
     };
+    if (eventName === "quote_request_submit" || eventName === "generate_lead" || eventName === "rfq_whatsapp_handoff") {
+      payload.transport_type = "beacon";
+    }
     if (extraParams && typeof extraParams === "object") {
       if (typeof extraParams.item_category === "string") payload.item_category = extraParams.item_category.slice(0, 64);
       if (typeof extraParams.request_kind === "string") payload.request_kind = extraParams.request_kind.slice(0, 32);
@@ -151,16 +175,19 @@
       href.indexOf("tel:") === 0 ? "contact_phone_click" :
       href.indexOf("mailto:") === 0 ? "contact_email_click" :
       /sample/i.test(href) ? "sample_request_click" : null;
-    if (type) window.ecTrack(type, loc);
+    if (type) {
+      window.ecTrack(type, loc, type === "sample_request_click" ? { request_kind: "sample" } : undefined);
+    }
   });
 
   var form = document.getElementById("contact-form");
   if (form) {
-    form.addEventListener("input", function (e) {
-      window.ecTrack("rfq_form_start", "contact_form", { request_kind: "quote" });
-      if (e.target && (e.target.id === "lot" || e.target.name === "lot")) {
-        window.ecTrack("sample_request_click", "contact_form", { request_kind: "sample" });
+    form.addEventListener("input", function () {
+      if (hasRfqStarted()) return;
+      if (getConsent() === "granted") {
+        markRfqStarted();
+        window.ecTrack("rfq_form_start", "contact_form", { request_kind: "quote" });
       }
-    }, { once: false });
+    });
   }
 })();

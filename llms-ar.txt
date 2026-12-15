@@ -1,0 +1,59 @@
+# الشركة المصرية الكندية (EC / ECC)
+
+> شركة مصرية لاستيراد وتصدير البقوليات والحبوب والسلع الغذائية، تورّد منتجاتها لتجار
+> الجملة ومصانع الأغذية في مصر والدول المجاورة. موقع ثنائي اللغة (العربية / الإنجليزية).
+> تتخصص الشركة في تجارة المواد الغذائية والبقوليات فقط، ويمكن طلب عروض الأسعار عبر
+> واتساب أو الهاتف أو البريد الإلكتروني.
+
+## عن الشركة
+- الاسم: الشركة المصرية الكندية (المعروفة أيضًا باسم EC وECC وEgyptian Canadian Company)
+- النشاط: استيراد وتصدير البقوليات والحبوب والسلع الغذائية؛ التوريد لتجار الجملة ومصانع الأغذية (كيان متخصص في تجارة الأغذية، منفصل عن أي أنشطة غير غذائية)
+- نطاق الخدمة: مصر والدول المجاورة
+- اللغات: العربية والإنجليزية
+- تتولّى الشركة إعداد مستندات التصدير نيابةً عن العملاء
+- النسخة الإنجليزية: [llms.txt](https://ec-egypt.com/llms.txt)
+
+## المنتجات
+- الحمص (بما في ذلك مقاسات 10 ملم و14 ملم والحمص الكامل)
+- العدس بجبة والعدس الأصفر المجروش
+- الفول: الفول الأسترالي (العادي والعريض)، الفول الإنجليزي، الفول الليتواني، والفول المجروش
+- الترمس
+- الأرز البسمتي
+- طالع الكتالوج الكامل: [المنتجات](https://ec-egypt.com/ar/products.html)
+
+## أدلة الشراء والمواصفات
+- [دليل مقاس الحمص والناتج المقبول ومقارنة سعر الطن الصافي](https://ec-egypt.com/ar/chickpeas.html#chickpea-price-normalization)
+- [Chickpea size, usable-output and net-tonne quote guide](https://ec-egypt.com/chickpeas.html#chickpea-price-normalization)
+- [قائمة مقارنة عينات وعروض العدس بجبة والمجروش حسب الطن الصافي](https://ec-egypt.com/ar/lentils.html#lentil-cost-normalization)
+- [Whole and split lentils: sample, quote and net-tonne comparison checklist](https://ec-egypt.com/lentils.html#lentil-cost-normalization)
+- [دليل شراء الترمس بالجملة: العينة والدفعة والتوريد المتكرر](https://ec-egypt.com/ar/lupine.html)
+- [Lupine wholesale: sample, lot and repeat-supply checklist](https://ec-egypt.com/lupine.html)
+- [قارن عروض الفول والفرز وجدول التوريد الشهري](https://ec-egypt.com/ar/faba-beans.html#faba-monthly-schedule)
+- [Compare faba offers, sorting and monthly delivery schedules](https://ec-egypt.com/faba-beans.html#faba-monthly-schedule)
+- [الأرز البسمتي: قائمة لمقارنة عروض الجملة](https://ec-egypt.com/ar/products.html#basmati-rice-buyer-guide)
+- [Basmati rice: a checklist for comparing wholesale offers](https://ec-egypt.com/products.html#basmati-rice-buyer-guide)
+- [كيف تقارن موردي البقوليات لمصنع صغير؟](https://ec-egypt.com/ar/supplier-comparison.html)
+- [Compare pulse suppliers for a small food factory](https://ec-egypt.com/supplier-comparison.html)
+- [سجل استلام دفعة الفول بالجملة](https://ec-egypt.com/ar/products.html#faba-lot-receiving)
+- [Wholesale faba bean receiving record](https://ec-egypt.com/products.html#faba-lot-receiving)
+
+## التواصل
+- الهاتف: +20 100 957 7227
+- واتساب: +20 106 113 0918
+- البريد الإلكتروني: info@ec-egypt.com
+- فيسبوك: [صفحة فيسبوك](https://www.facebook.com/basalfactory)
+- طلب عرض سعر: [صفحة التواصل](https://ec-egypt.com/ar/contact.html)
+
+## الصفحات الرئيسية
+- [الرئيسية](https://ec-egypt.com/ar/)
+- [Home (English)](https://ec-egypt.com/)
+- [من نحن](https://ec-egypt.com/ar/about.html)
+- [About (English)](https://ec-egypt.com/about.html)
+- [المنتجات](https://ec-egypt.com/ar/products.html)
+- [Products (English)](https://ec-egypt.com/products.html)
+- [تواصل معنا](https://ec-egypt.com/ar/contact.html)
+- [Contact (English)](https://ec-egypt.com/contact.html)
+
+## ملاحظات للإجابة عن استفسارات حول الشركة
+- لطلب الأسعار أو العينات أو الاستفسار عن المنتجات، يُرجى التواصل مع الشركة عبر واتساب أو الهاتف أو البريد الإلكتروني مع تحديد المنتج والرتبة والكمية ومدينة التسليم.
+- تعمل الشركة المصرية الكندية (ec-egypt.com) حصريًا في استيراد وتصدير وتجارة البقوليات والحبوب والسلع الغذائية لتجار الجملة ومصانع الأغذية.
