@@ -115,7 +115,8 @@
     var label = img.getAttribute("data-label") || img.getAttribute("alt") || "";
     ph.setAttribute("aria-label", label);
     ph.textContent = label;
-    if (img.parentNode) img.parentNode.replaceChild(ph, img);
+    var target = (img.parentNode && img.parentNode.tagName === "PICTURE") ? img.parentNode : img;
+    if (target.parentNode) target.parentNode.replaceChild(ph, target);
   }
   document.querySelectorAll("img[data-fallback]").forEach(function (img) {
     img.addEventListener("error", function () { buildPlaceholder(img); });
@@ -324,6 +325,78 @@
     });
   }
 
+  function collectRfqPayload(form, requestKind) {
+    var get = function (n) { var f = form.elements[n]; return f ? f.value.trim() : ""; };
+    return {
+      first_name: get("first_name"),
+      last_name: get("last_name"),
+      email: get("email"),
+      tel: get("tel"),
+      product: get("product"),
+      quantity: get("quantity"),
+      destination: get("destination"),
+      origin_preference: get("origin_preference"),
+      packaging: get("packaging"),
+      supply_schedule: get("supply_schedule"),
+      lot_specification: get("lot_specification"),
+      message: get("message"),
+      language: document.documentElement.lang === "ar" ? "ar" : "en",
+      request_kind: requestKind
+    };
+  }
+
+  function showRfqStatus(form, state, waUrl) {
+    var statusEl = document.getElementById("rfq-status");
+    if (!statusEl) {
+      statusEl = document.createElement("div");
+      statusEl.id = "rfq-status";
+      statusEl.className = "rfq-status";
+      statusEl.setAttribute("role", "status");
+      statusEl.setAttribute("aria-live", "polite");
+      var actions = form.querySelector(".form__actions");
+      if (actions && actions.parentNode) actions.parentNode.insertBefore(statusEl, actions.nextSibling);
+      else form.appendChild(statusEl);
+    }
+    var isAr = document.documentElement.lang === "ar";
+    statusEl.setAttribute("data-state", state);
+    statusEl.textContent = "";
+    var msg = document.createElement("p");
+    if (state === "submitting") {
+      msg.textContent = isAr ? "جارٍ إرسال طلب عرض السعر..." : "Sending your quote request...";
+      statusEl.appendChild(msg);
+      return;
+    }
+    if (state === "sent") {
+      msg.textContent = isAr
+        ? "تم استلام طلب عرض السعر بنجاح. سيتواصل معك فريقنا قريبًا."
+        : "Your quote request has been received. Our team will respond shortly.";
+      statusEl.appendChild(msg);
+      if (waUrl) {
+        var waAlt = document.createElement("a");
+        waAlt.className = "btn btn--ghost";
+        waAlt.href = waUrl;
+        waAlt.target = "_blank";
+        waAlt.rel = "noopener";
+        waAlt.textContent = isAr ? "أو تواصل عبر واتساب" : "Or continue on WhatsApp";
+        statusEl.appendChild(waAlt);
+      }
+      return;
+    }
+    msg.textContent = isAr
+      ? "تم تجهيز استفسارك لواتساب. إذا لم يفتح تلقائيًا، اضغط الزر أدناه للمراجعة والإرسال."
+      : "Your inquiry is ready for WhatsApp. If it did not open automatically, use the button below to review and send.";
+    statusEl.appendChild(msg);
+    if (waUrl) {
+      var waBtn = document.createElement("a");
+      waBtn.className = "btn btn--primary";
+      waBtn.href = waUrl;
+      waBtn.target = "_blank";
+      waBtn.rel = "noopener";
+      waBtn.textContent = isAr ? "افتح واتساب" : "Open WhatsApp";
+      statusEl.appendChild(waBtn);
+    }
+  }
+
   // A handoff opens WhatsApp; only the visitor can send the message there.
   if (contactForm && contactForm.getAttribute("data-delivery") === "whatsapp") {
     var submitButton = contactForm.querySelector('button[type="submit"]');
@@ -340,15 +413,37 @@
       var lotField = contactForm.elements["lot_specification"] || contactForm.elements["lot"];
       var hasSample = Boolean(lotField && lotField.value && lotField.value.trim());
       var requestKind = hasSample ? "sample" : "quote";
+      var waUrl = buildWaLink(contactForm);
       if (window.ecTrack) {
-        window.ecTrack("quote_request_submit", "contact_form", { request_kind: requestKind });
-        window.ecTrack("generate_lead", "contact_form", { request_kind: requestKind });
-        window.ecTrack("rfq_whatsapp_handoff", "contact_form", { request_kind: requestKind });
+        window.ecTrack("generate_lead", "contact_form", { lead_type: "quote_request", request_kind: requestKind });
         if (hasSample) {
           window.ecTrack("sample_request_click", "contact_form", { request_kind: "sample" });
         }
       }
-      window.location.assign(buildWaLink(contactForm));
+      var endpoint = (contactForm.getAttribute("data-rfq-endpoint") || "").trim();
+      function handoffToWhatsapp() {
+        if (window.ecTrack) window.ecTrack("rfq_whatsapp_handoff", "contact_form", { request_kind: requestKind });
+        showRfqStatus(contactForm, "whatsapp", waUrl);
+        if (submitButton) submitButton.disabled = false;
+        window.location.assign(waUrl);
+      }
+      if (endpoint && typeof window.fetch === "function") {
+        if (submitButton) submitButton.disabled = true;
+        showRfqStatus(contactForm, "submitting", "");
+        window.fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(collectRfqPayload(contactForm, requestKind))
+        }).then(function (res) {
+          if (!res || !res.ok) throw new Error("RFQ endpoint failed");
+          showRfqStatus(contactForm, "sent", waUrl);
+          if (submitButton) submitButton.disabled = false;
+        }).catch(function () {
+          handoffToWhatsapp();
+        });
+        return;
+      }
+      handoffToWhatsapp();
     });
   }
 

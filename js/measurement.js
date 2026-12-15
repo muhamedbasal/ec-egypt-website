@@ -107,7 +107,6 @@
     "contact_email_click",
     "rfq_form_start",
     "rfq_form_validation_error",
-    "quote_request_submit",
     "generate_lead",
     "rfq_whatsapp_handoff",
     "sample_request_click"
@@ -146,12 +145,13 @@
       contact_location: loc,
       site_host: window.location.hostname || "ec-egypt.com"
     };
-    if (eventName === "quote_request_submit" || eventName === "generate_lead" || eventName === "rfq_whatsapp_handoff") {
+    if (eventName === "generate_lead" || eventName === "rfq_whatsapp_handoff") {
       payload.transport_type = "beacon";
     }
     if (extraParams && typeof extraParams === "object") {
       if (typeof extraParams.item_category === "string") payload.item_category = extraParams.item_category.slice(0, 64);
       if (typeof extraParams.request_kind === "string") payload.request_kind = extraParams.request_kind.slice(0, 32);
+      if (typeof extraParams.lead_type === "string") payload.lead_type = extraParams.lead_type.slice(0, 32);
     }
     if (isDebugMode()) payload.debug_mode = true;
     window.gtag("event", eventName, payload);
