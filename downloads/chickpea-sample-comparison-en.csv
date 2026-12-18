@@ -1,0 +1,16 @@
+﻿Field,Sample A,Sample B,Instruction
+Sample and offered lot reference,,,Confirm the sample represents the offered lot
+Intended application and acceptance criteria,,,Define before testing; reject a failed application regardless of cost
+Method and trial date,,,"Use the same preparation, equipment, endpoint and drainage method"
+Dry input (kg),,,Weigh dry chickpeas before trial; record sorting loss separately
+Sorting loss (kg),,,Keep separate from cooked rejects
+Total drained cooked chickpeas (kg),,,Exclude added ingredients
+Rejected cooked chickpeas (kg),,,Record rejected portion of total drained output
+Accepted cooked chickpeas (kg),,,Total drained output minus cooked rejects; do not use finished hummus weight
+Dry price per kg and currency,,,Use comparable delivery and tax basis; normalize net pack weight first
+"Offer version, expiry, delivery and tax basis",,,Confirm in writing before comparing
+Usable-output ratio (kg/kg),,,Accepted cooked kg / dry input kg; dry input must be positive
+Raw-material cost per accepted kg,,,Dry price per kg / usable-output ratio; ratio must be positive
+Repeat trial references and measured range,,,Retain a separate record for each repeat
+Decision and outstanding confirmations,,,"Missing values mean not measured, not zero; excludes energy, labour, water, other ingredients and packing"
+"Buyer, quality reviewer and approval date",,,Cooking suitability is not food-safety clearance
