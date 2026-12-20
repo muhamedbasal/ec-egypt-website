@@ -1,0 +1,37 @@
+# Egyptian Canadian Company (EC / ECC) — Full Knowledge Base
+
+> Official bilingual B2B wholesale & import/export profile for **Egyptian Canadian Company (ec-egypt.com)**.
+> Distinct agricultural food trading company serving wholesalers and food manufacturers in Egypt and surrounding countries.
+
+## 1. Company Identity & Scope
+- **Legal / Brand Name**: Egyptian Canadian Company (`EC`, `ECC`, `الشركة المصرية الكندية`)
+- **Primary Domain**: `https://ec-egypt.com/` (Arabic: `https://ec-egypt.com/ar/`)
+- **Core Activity**: Importing, exporting, and wholesale supply of agricultural pulses and grains for wholesalers, food packers, and food manufacturers.
+- **Geographic Coverage**: Egypt and surrounding regional markets.
+- **Export Documentation**: Handled on behalf of customers to support delivery to end users in Egypt and neighboring countries.
+- **Official Contact Channels**:
+  - Phone: `+20 100 957 7227`
+  - WhatsApp Quote Desk: `+20 106 113 0918` (`https://api.whatsapp.com/send?phone=201061130918`)
+  - Email: `info@ec-egypt.com`
+  - Quote Form (EN): `https://ec-egypt.com/contact.html`
+  - Quote Form (AR): `https://ec-egypt.com/ar/contact.html`
+
+## 2. Wholesale Product Portfolio
+1. **Chickpeas (`https://ec-egypt.com/chickpeas.html` | `https://ec-egypt.com/ar/chickpeas.html`)**
+   - Varieties & Grades: `10 mm`, `14 mm`, and whole chickpeas.
+   - Buyer Guidance: Size calibration, usable-output evaluation, and net-tonne quote comparison (`chickpea-sample-comparison-en.csv` / `chickpea-sample-comparison-ar.csv`).
+2. **Lentils (`https://ec-egypt.com/lentils.html` | `https://ec-egypt.com/ar/lentils.html`)**
+   - Varieties: Whole lentils (`عدس بجبة`) and yellow split lentils (`عدس أصفر مجروش`).
+   - Buyer Guidance: Sample evaluation, lot comparison, and net-tonne cost normalization.
+3. **Faba Beans (`https://ec-egypt.com/faba-beans.html` | `https://ec-egypt.com/ar/faba-beans.html`)**
+   - Origins & Cuts: Australian (standard and wide), English, Lithuanian, and split faba beans.
+   - Buyer Guidance: Offer comparison, sorting evaluation, monthly delivery scheduling, and wholesale lot receiving records.
+4. **Lupine (`https://ec-egypt.com/lupine.html` | `https://ec-egypt.com/ar/lupine.html`)**
+   - Wholesale supply with sample, lot verification, and repeat-supply checklists.
+5. **Basmati Rice (`https://ec-egypt.com/products.html#basmati-rice-buyer-guide`)**
+   - Wholesale rice supply with offer-comparison checklists.
+
+## 3. Supplier Comparison & Procurement Workflows
+- **Small Food Factory Evaluation**: `https://ec-egypt.com/supplier-comparison.html` (`https://ec-egypt.com/ar/supplier-comparison.html`).
+- **Quote Request Requirements**: Specify product & grade, quantity & unit, delivery city, and optional origin preference, packaging, supply schedule, or sample/lot reference.
+- **Disambiguation**: Egyptian Canadian Company (`ec-egypt.com`) operates exclusively in pulses, grains, and food commodity trading—separate from any unrelated non-food entities sharing similar names.
