@@ -9,6 +9,7 @@ declare(strict_types=1);
  * - Sends notification email via PHP mail() with safe headers and records mail delivery status
  */
 
+@umask(0077);
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 header('X-Robots-Tag: noindex, nofollow');
@@ -217,8 +218,33 @@ if (random_int(1, 10) === 1) {
     }
     $cutoff180d = time() - (180 * 86400);
     foreach (glob($storageDir . DIRECTORY_SEPARATOR . 'rfq-*.jsonl') ?: [] as $rfqFile) {
-        if (@filemtime($rfqFile) < $cutoff180d) {
+        $mtime = @filemtime($rfqFile);
+        if ($mtime !== false && $mtime < $cutoff180d) {
             @unlink($rfqFile);
+        }
+    }
+    foreach (['mail-retry-queue.jsonl', 'mail-status.jsonl'] as $auxName) {
+        $auxFile = $storageDir . DIRECTORY_SEPARATOR . $auxName;
+        if (is_file($auxFile) && ($aFp = @fopen($auxFile, 'c+b'))) {
+            flock($aFp, LOCK_EX);
+            $kept = [];
+            while (($line = fgets($aFp)) !== false) {
+                $row = json_decode($line, true);
+                if (!is_array($row)) continue;
+                $tsStr = (string) ($row['at'] ?? $row['last_attempt_utc'] ?? $row['queued_at_utc'] ?? '');
+                $ts = $tsStr !== '' ? strtotime($tsStr) : false;
+                if ($ts !== false && $ts < $cutoff180d) continue;
+                $kept[] = json_encode($row, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            }
+            ftruncate($aFp, 0);
+            rewind($aFp);
+            if (!empty($kept)) {
+                fwrite($aFp, implode("\n", $kept) . "\n");
+            }
+            fflush($aFp);
+            flock($aFp, LOCK_UN);
+            fclose($aFp);
+            @chmod($auxFile, 0600);
         }
     }
 }
@@ -329,7 +355,19 @@ if (!$logFp) {
 }
 
 flock($logFp, LOCK_EX);
-$written = fwrite($logFp, json_encode($record, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n");
+$jsonLine = json_encode($record, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+if ($jsonLine === false) {
+    flock($logFp, LOCK_UN);
+    fclose($logFp);
+    ec_respond(500, [
+        'ok' => false,
+        'error' => 'storage_encode_failed',
+        'message' => $lang === 'ar'
+            ? 'تعذر تسجيل الطلب. يمكنك المحاولة مرة أخرى أو المتابعة عبر واتساب.'
+            : 'Could not record your request. Please retry or continue via WhatsApp.',
+    ]);
+}
+$written = fwrite($logFp, $jsonLine . "\n");
 fflush($logFp);
 flock($logFp, LOCK_UN);
 fclose($logFp);

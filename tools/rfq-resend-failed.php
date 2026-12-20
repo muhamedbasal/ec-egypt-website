@@ -247,10 +247,23 @@ if (!$dryRun) {
     $qFp = @fopen($queueFile, 'c+b');
     if ($qFp) {
         flock($qFp, LOCK_EX);
+        $merged = [];
+        while (($line = fgets($qFp)) !== false) {
+            $row = json_decode($line, true);
+            if (is_array($row) && !empty($row['reference_id'])) {
+                $merged[(string) $row['reference_id']] = $row;
+            }
+        }
+        foreach ($pendingByRef as $qRef => $qItem) {
+            if (($qItem['status'] ?? '') === 'sent') {
+                unset($qItem['body'], $qItem['reply_to']);
+            }
+            $merged[$qRef] = $qItem;
+        }
         ftruncate($qFp, 0);
         rewind($qFp);
-        foreach ($pendingByRef as $qItem) {
-            fwrite($qFp, json_encode($qItem, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n");
+        foreach ($merged as $mItem) {
+            fwrite($qFp, json_encode($mItem, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n");
         }
         fflush($qFp);
         flock($qFp, LOCK_UN);

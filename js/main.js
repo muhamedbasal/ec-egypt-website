@@ -584,12 +584,14 @@
           body: JSON.stringify(collectRfqPayload(contactForm, requestKind, activeIdempotencyKey))
         }).then(function (res) {
           return res.json().catch(function () { return {}; }).then(function (data) {
-            return { ok: res.ok, data: data };
+            return { ok: res.ok, status: res.status, data: data };
           });
         }).then(function (result) {
           if (!result.ok || !result.data || result.data.ok !== true || !/^EC-\d{8}-[A-F0-9]{6}$/.test(String(result.data.reference_id || ""))) {
             var errMsg = result.data && result.data.message ? String(result.data.message) : "";
-            throw new Error(errMsg || "RFQ submission failed");
+            var err = new Error(errMsg || "RFQ submission failed");
+            err.httpStatus = result.status;
+            throw err;
           }
           var refId = String(result.data.reference_id);
           var waWithRef = waUrl + encodeURIComponent("\nReference ID: " + refId);
@@ -607,8 +609,10 @@
         }).catch(function (err) {
           isSubmitting = false;
           if (submitButton) submitButton.disabled = false;
-          showRfqStatus(contactForm, "error", waUrl, {
+          var isValidationErr = Boolean(err && err.httpStatus === 422);
+          showRfqStatus(contactForm, "error", isValidationErr ? "" : waUrl, {
             errorMessage: err && err.message && err.message !== "RFQ submission failed" ? err.message : "",
+            hideRetry: isValidationErr,
             requestKind: requestKind
           });
         });
