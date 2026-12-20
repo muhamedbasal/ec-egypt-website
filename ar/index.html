@@ -490,7 +490,7 @@
           <p data-en="Send your product, quantity and delivery city directly to our WhatsApp quote desk." data-ar="أرسل المنتج والكمية ومدينة التسليم مباشرة إلى فريق المبيعات عبر واتساب.">أرسل المنتج والكمية ومدينة التسليم مباشرة إلى فريق المبيعات عبر واتساب.</p>
         </div>
         <div class="card reveal" style="max-width:780px;margin:0 auto;">
-          <form id="contact-form" class="form" data-delivery="whatsapp" action="https://api.whatsapp.com/send" method="get">
+          <form id="contact-form" class="form" data-delivery="whatsapp" action="https://api.whatsapp.com/send" method="get" aria-describedby="delivery-note">
             <input type="hidden" name="phone" value="201061130918">
             <div class="row">
               <div class="field">
@@ -526,6 +526,8 @@
               <button type="submit" class="btn btn--primary" data-en="Send Quote via WhatsApp" data-ar="إرسال طلب السعر عبر واتساب">إرسال طلب السعر عبر واتساب</button>
               <a href="contact.html" class="btn btn--outline" data-en="Full RFQ Form &amp; Lot Details" data-ar="نموذج التسعير الكامل">نموذج التسعير الكامل</a>
             </div>
+            <p id="delivery-note" data-en="Opening WhatsApp does not send your inquiry. Review the details and press Send in WhatsApp. Prices, stock, minimum order and delivery terms are confirmed by our team." data-ar="فتح واتساب لا يرسل استفسارك. راجع التفاصيل واضغط إرسال داخل واتساب. يؤكد فريقنا الأسعار والتوافر والحد الأدنى للطلب وشروط التسليم.">فتح واتساب لا يرسل استفسارك. راجع التفاصيل واضغط إرسال داخل واتساب. يؤكد فريقنا الأسعار والتوافر والحد الأدنى للطلب وشروط التسليم.</p>
+            <noscript><p>يتطلب تجهيز الرسالة تفعيل JavaScript. <a href="https://api.whatsapp.com/send?phone=201061130918">افتح واتساب مباشرة</a> أو اتصل على <a href="tel:+201009577227">+20 100 957 7227</a>.</p></noscript>
           </form>
         </div>
       </div>
