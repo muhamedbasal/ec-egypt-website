@@ -115,32 +115,55 @@
   }
 
   function showConsentBanner() {
-    if (getConsent()) return;
+    if (getConsent() || document.getElementById("ec-consent-banner")) return;
     var isAr = document.documentElement.lang === "ar";
     var inArDir = /^\/ar(\/|$)/.test(window.location.pathname || "");
     var privacyHref = isAr ? (inArDir ? "privacy.html" : "ar/privacy.html") : (inArDir ? "../privacy.html" : "privacy.html");
     var banner = document.createElement("aside");
+    banner.id = "ec-consent-banner";
+    banner.className = "ec-consent-banner";
     banner.setAttribute("aria-label", isAr ? "موافقة التحليلات" : "Analytics consent");
-    banner.style.cssText = "position:fixed;z-index:9999;left:16px;right:16px;bottom:16px;max-width:720px;margin:auto;padding:16px 18px;border:1px solid #d7b55d;border-radius:14px;background:#173c2a;color:#fff;box-shadow:0 12px 32px rgba(0,0,0,.35);font:14px/1.55 system-ui,sans-serif";
+    banner.style.cssText = "position:fixed;z-index:9999;left:0;right:0;bottom:0;padding:10px 18px;border-top:1px solid #d7b55d;background:#173c2a;color:#fff;box-shadow:0 -8px 24px rgba(0,0,0,.3);font:13.5px/1.45 system-ui,sans-serif;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px";
     var copy = isAr
-      ? 'نستخدم قياسًا مجهولًا لفهم استخدام الموقع وتحسينه. لن يتم تحميل تحليلات Google إلا بعد موافقتك. <a href="' + privacyHref + '" style="color:#d7b55d;text-decoration:underline">سياسة الخصوصية</a>'
+      ? 'نستخدم قياسًا مجهولًا لتحسين الموقع. لا يتم تحميل Google Analytics إلا بعد موافقتك. <a href="' + privacyHref + '" style="color:#d7b55d;text-decoration:underline">سياسة الخصوصية</a>'
       : 'We use anonymous analytics to improve the site. Google Analytics stays off until you choose Allow. <a href="' + privacyHref + '" style="color:#d7b55d;text-decoration:underline">Privacy Policy</a>';
     var allowLabel = isAr ? "السماح بالتحليلات" : "Allow";
     var rejectLabel = isAr ? "رفض" : "Reject";
-    banner.innerHTML = '<div style="margin-bottom:10px">' + copy + '</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-consent="accept" style="border:0;border-radius:999px;padding:9px 16px;background:#d7b55d;color:#173c2a;font-weight:700;cursor:pointer">' + allowLabel + '</button><button type="button" data-consent="reject" style="border:1px solid #bcd0c2;border-radius:999px;padding:9px 16px;background:transparent;color:#fff;cursor:pointer">' + rejectLabel + '</button></div>';
+    banner.innerHTML = '<div style="max-width:680px">' + copy + '</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-consent="accept" style="border:0;border-radius:999px;min-height:40px;padding:8px 16px;background:#d7b55d;color:#173c2a;font-weight:700;cursor:pointer">' + allowLabel + '</button><button type="button" data-consent="reject" style="border:1px solid #bcd0c2;border-radius:999px;min-height:40px;padding:8px 16px;background:transparent;color:#fff;cursor:pointer">' + rejectLabel + '</button></div>';
+    document.body.classList.add("ec-consent-open");
     document.body.appendChild(banner);
     banner.addEventListener("click", function (event) {
       var button = event.target.closest("[data-consent]");
       if (!button) return;
-      setConsent(button.getAttribute("data-consent") === "accept" ? "granted" : "denied");
+      var choice = button.getAttribute("data-consent") === "accept" ? "granted" : "denied";
+      setConsent(choice);
+      document.body.classList.remove("ec-consent-open");
       banner.remove();
     });
+  }
+
+  function addConsentPreferencesButton() {
+    var footerBottom = document.querySelector(".footer-bottom");
+    if (!footerBottom || document.getElementById("ec-consent-prefs")) return;
+    var isAr = document.documentElement.lang === "ar";
+    var btn = document.createElement("button");
+    btn.id = "ec-consent-prefs";
+    btn.type = "button";
+    btn.textContent = isAr ? "تفضيلات التحليلات" : "Analytics preferences";
+    btn.style.cssText = "margin-inline-start:14px;padding:6px 12px;min-height:36px;border:1px solid rgba(215,181,93,.6);border-radius:999px;background:transparent;color:#d7e6dc;font-size:.82rem;cursor:pointer";
+    btn.addEventListener("click", function () {
+      try { window.localStorage.removeItem(consentKey); } catch (_) {}
+      showConsentBanner();
+    });
+    footerBottom.appendChild(btn);
   }
 
   if (!getConsent()) {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", showConsentBanner);
     else showConsentBanner();
   }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addConsentPreferencesButton);
+  else addConsentPreferencesButton();
 
   var allowed = [
     "contact_whatsapp_click",

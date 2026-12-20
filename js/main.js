@@ -130,8 +130,15 @@
   if (!reducedMotion && "IntersectionObserver" in window && revealEls.length) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { threshold: 0.12 });
-    revealEls.forEach(function (el) { el.classList.add("reveal-ready"); io.observe(el); });
+    }, { threshold: 0.08 });
+    revealEls.forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 1.1) { el.classList.add("in"); }
+      else { el.classList.add("reveal-ready"); io.observe(el); }
+    });
+    setTimeout(function () {
+      revealEls.forEach(function (el) { el.classList.add("in"); });
+    }, 900);
   } else {
     revealEls.forEach(function (el) { el.classList.add("in"); });
   }

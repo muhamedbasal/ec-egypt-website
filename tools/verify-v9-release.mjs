@@ -73,6 +73,12 @@ for (const file of htmlFiles) {
     assert.ok(/<p id="delivery-note">[\s\S]*?href="privacy\.html"/.test(html), `${rel} #delivery-note must link to privacy.html`);
   }
 
+  // Validate no inline onload= handlers remain (strict CSP) and logos use 122x39
+  assert.equal(/\sonload\s*=/.test(html), false, `${rel} must not contain inline onload= handler`);
+  if (html.includes('images/logo.png')) {
+    assert.ok(html.includes('width="122" height="39"'), `${rel} logo.png must use width="122" height="39"`);
+  }
+
   // Validate new primary phone 01111063939 and preserved WhatsApp 201061130918 on non-404 pages
   if (!rel.endsWith('404.html')) {
     assert.ok(html.includes('01111063939'), `${rel} missing primary phone 01111063939`);
@@ -102,6 +108,7 @@ assert.ok(locs.includes('https://ec-egypt.com/ar/privacy.html'));
 
 // Validate measurement.js & main.js contracts
 const meas = fs.readFileSync(path.join(root, 'js/measurement.js'), 'utf8');
+assert.ok(meas.includes('id = "ec-consent-banner"'), 'measurement.js must set id="ec-consent-banner"');
 assert.ok(meas.includes('navigator.webdriver === true && !isDebugMode()'), 'measurement.js must exclude webdriver unless ga_debug=1');
 assert.ok(meas.includes('if (tagLoaded || getConsent() !== "granted" || isAutomatedBlocked()) return;'), 'measurement.js must gate gtag.js behind consent');
 assert.ok(!/\n\s{2}ensureGtagInitialized\(\);/.test(meas), 'measurement.js must not call ensureGtagInitialized unconditionally');
@@ -145,5 +152,7 @@ assert.ok(resendPhp.includes("PHP_SAPI !== 'cli'"), 'tools/rfq-resend-failed.php
 const htaccess = fs.readFileSync(path.join(root, '.htaccess'), 'utf8');
 assert.ok(htaccess.includes('Options -Indexes'));
 assert.ok(htaccess.includes('^api/_storage'));
+assert.ok(htaccess.includes("object-src 'none'"), '.htaccess must enforce strict CSP');
+assert.ok(htaccess.includes("frame-ancestors 'self'"), '.htaccess must enforce frame-ancestors');
 
 console.log('ALL EC EGYPT V9 VERIFICATION CHECKS PASSED (21 HTML files, 20 sitemap URLs, JSON-LD, GA4, RFQ, .htaccess).');
