@@ -56,6 +56,20 @@ for (const file of htmlFiles) {
     if (dt) assert.equal(dt, t, `${rel} data-title mismatch: ${dt} !== ${t}`);
   }
 
+  // Validate privacy.html is in footer (not primary navbar) for non-404 pages
+  if (!rel.endsWith('404.html')) {
+    const navMatch = html.match(/<nav class="main-nav"[\s\S]*?<\/nav>/)?.[0] || '';
+    const footerMatch = html.match(/<footer class="site-footer"[\s\S]*?<\/footer>/)?.[0] || '';
+    assert.equal(navMatch.includes('privacy.html'), false, `${rel} should not put privacy.html in primary nav`);
+    assert.ok(footerMatch.includes('privacy.html'), `${rel} footer missing privacy.html`);
+  }
+
+  // Validate #delivery-note preserves privacy link outside data-en/data-ar span
+  if (html.includes('id="delivery-note"')) {
+    assert.ok(/<p id="delivery-note"><span data-en=/.test(html), `${rel} #delivery-note must wrap text in <span>`);
+    assert.ok(/<p id="delivery-note">[\s\S]*?href="privacy\.html"/.test(html), `${rel} #delivery-note must link to privacy.html`);
+  }
+
   // Validate AR pages have no English ?product=
   if (rel.startsWith('ar/')) {
     const enProductMatch = html.match(/\?product=(?:Lupine|Chickpeas|Faba|Split|Whole|Yellow|Australian|English|Lithuanian)/);

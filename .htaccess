@@ -8,7 +8,7 @@ Options -Indexes
   RewriteRule ^api/_storage(?:/|$) - [F,L,NC]
   RewriteRule ^\.(?!well-known(?:/|$)) - [F,L,NC]
   RewriteRule ^(?:tools|marketing|docs)(?:/|$) - [F,L,NC]
-  RewriteRule \.(?:jsonl|log|py|mjs|cjs|sh|bat|md)$ - [F,L,NC]
+  RewriteRule \.(?:jsonl|log|py|mjs|cjs|sh|bat|md|key)$ - [F,L,NC]
 
   # Resolve legacy paths directly to their canonical destinations on any host.
   RewriteRule ^contact/?$ https://ec-egypt.com/contact.html [R=301,L,NC]

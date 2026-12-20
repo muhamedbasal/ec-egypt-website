@@ -33,12 +33,21 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 // Same-origin guard when Origin/Referer is provided by browsers
 $allowedHosts = ['ec-egypt.com', 'www.ec-egypt.com', 'localhost', '127.0.0.1'];
 foreach (['HTTP_ORIGIN', 'HTTP_REFERER'] as $hdr) {
-    if (!empty($_SERVER[$hdr])) {
+    if (isset($_SERVER[$hdr]) && trim((string) $_SERVER[$hdr]) !== '') {
+        $rawOrigin = strtolower(trim((string) $_SERVER[$hdr]));
+        if ($rawOrigin === 'null') {
+            ec_respond(403, ['ok' => false, 'error' => 'forbidden_origin']);
+        }
         $host = strtolower((string) parse_url((string) $_SERVER[$hdr], PHP_URL_HOST));
-        if ($host !== '' && !in_array($host, $allowedHosts, true)) {
+        if ($host === '' || !in_array($host, $allowedHosts, true)) {
             ec_respond(403, ['ok' => false, 'error' => 'forbidden_origin']);
         }
     }
+}
+
+$contentType = strtolower((string) ($_SERVER['CONTENT_TYPE'] ?? ''));
+if ($contentType !== '' && strpos($contentType, 'application/json') === false) {
+    ec_respond(415, ['ok' => false, 'error' => 'unsupported_media_type']);
 }
 
 $raw = file_get_contents('php://input', false, null, 0, 16385);
@@ -65,7 +74,8 @@ if ($honeypot !== '') {
 }
 
 function ec_clean_line($value, int $maxLen): string {
-    $str = trim((string) ($value ?? ''));
+    if (!is_scalar($value)) return '';
+    $str = trim((string) $value);
     $str = preg_replace('/[\r\n\t\x00-\x1F\x7F]+/u', ' ', $str) ?? '';
     $str = preg_replace('/\s{2,}/u', ' ', $str) ?? '';
     if (function_exists('mb_substr')) {
@@ -75,7 +85,8 @@ function ec_clean_line($value, int $maxLen): string {
 }
 
 function ec_clean_multiline($value, int $maxLen): string {
-    $str = trim((string) ($value ?? ''));
+    if (!is_scalar($value)) return '';
+    $str = trim((string) $value);
     $str = str_replace(["\r\n", "\r"], "\n", $str);
     $str = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]+/u', '', $str) ?? '';
     if (function_exists('mb_substr')) {
@@ -167,12 +178,18 @@ if (!is_file($saltFile)) {
 }
 $dailySalt = (string) @file_get_contents($saltFile);
 
-// Prune transient rate-limit / dedup / old salt files older than 24h (probabilistic 10% cleanup)
+// Prune transient rate-limit / dedup / old salt files (>24h) and expired RFQ logs (>180 days)
 if (random_int(1, 10) === 1) {
-    $cutoff = time() - 86400;
+    $cutoff24h = time() - 86400;
     foreach (glob($storageDir . DIRECTORY_SEPARATOR . '{rl-,dedup-,salt-}*', GLOB_BRACE) ?: [] as $f) {
-        if (basename($f) !== basename($saltFile) && @filemtime($f) < $cutoff) {
+        if (basename($f) !== basename($saltFile) && @filemtime($f) < $cutoff24h) {
             @unlink($f);
+        }
+    }
+    $cutoff180d = time() - (180 * 86400);
+    foreach (glob($storageDir . DIRECTORY_SEPARATOR . 'rfq-*.jsonl') ?: [] as $rfqFile) {
+        if (@filemtime($rfqFile) < $cutoff180d) {
+            @unlink($rfqFile);
         }
     }
 }
@@ -222,9 +239,9 @@ if ($rlFp) {
     @chmod($rlFile, 0600);
 }
 
-// Idempotency / Deduplication (15-minute window)
+// Idempotency / Deduplication (15-minute window, scoped to client IP hash)
 $dedupRaw = $idempotencyKey !== ''
-    ? $idempotencyKey
+    ? ($ipHash . '|' . $idempotencyKey)
     : hash('sha256', implode('|', [$firstName, $lastName, $email, $tel, $product, $quantity, $destination, $lotSpecification, $message]));
 $dedupHash = hash('sha256', $dedupRaw);
 $dedupFile = $storageDir . DIRECTORY_SEPARATOR . 'dedup-' . substr($dedupHash, 0, 32) . '.json';

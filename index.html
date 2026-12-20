@@ -280,7 +280,6 @@
             </ul>
           </li>
           <li><a href="contact.html" data-en="Contact" data-ar="تواصل معنا">Contact</a></li>
-            <li><a href="privacy.html" data-en="Privacy Policy" data-ar="سياسة الخصوصية">Privacy Policy</a></li>
           <li><a class="btn btn--dark btn--sm nav-cta" href="contact.html" data-en="Get a Quote" data-ar="اطلب عرض سعر">Get a Quote</a></li>
         </ul>
       </nav>
@@ -443,7 +442,7 @@
         <div class="section-head center reveal">
           <span class="eyebrow" data-en="Quick Quote" data-ar="طلب عرض سعر سريع">Quick Quote</span>
           <h2 data-en="Request a Wholesale Quote" data-ar="اطلب عرض سعر بالجملة">Request a Wholesale Quote</h2>
-          <p data-en="Submit your product, quantity and delivery city directly to our sales desk with an instant Reference ID, or message us on WhatsApp." data-ar="أرسل المنتج والكمية ومدينة التسليم مباشرة إلى فريق المبيعات عبر واتساب.">Send your product, quantity and delivery city directly to our WhatsApp quote desk.</p>
+          <p data-en="Submit your product, quantity and delivery city directly to our sales desk with an instant Reference ID, or message us on WhatsApp." data-ar="أرسل طلب عرض السعر مباشرة إلى مكتب المبيعات مع رقم مرجعي فريد، أو تواصل عبر واتساب.">Send your product, quantity and delivery city directly to our WhatsApp quote desk.</p>
         </div>
         <div class="card reveal" style="max-width:780px;margin:0 auto;">
           <form id="contact-form" class="form" data-delivery="server" data-rfq-endpoint="/api/rfq.php" action="/api/rfq.php" method="post" aria-describedby="delivery-note">
@@ -486,10 +485,10 @@
             </div>
             <div class="form__actions" style="margin-top:12px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
               <button type="submit" class="btn btn--primary" data-en="Send Quote Request" data-ar="إرسال طلب عرض السعر">Send Quote Request</button>
-              <a href="https://api.whatsapp.com/send?phone=201061130918" target="_blank" rel="noopener" class="btn btn--wa" data-en="WhatsApp (optional)" data-ar="واتساب (اختياري)">WhatsApp (optional)</a>
+              <a id="wa-fallback" href="https://api.whatsapp.com/send?phone=201061130918" target="_blank" rel="noopener" class="btn btn--wa" data-en="WhatsApp (optional)" data-ar="واتساب (اختياري)">WhatsApp (optional)</a>
               <a href="contact.html" class="btn btn--outline" data-en="Full RFQ Form &amp; Lot Details" data-ar="نموذج التسعير الكامل">Full RFQ Form &amp; Lot Details</a>
             </div>
-            <p id="delivery-note" data-en="Your quote request is recorded securely on our server with a unique Reference ID. Prices, stock, minimum order and delivery terms are confirmed by our team." data-ar="يُحفظ طلب عرض السعر بشكل آمن على خادمنا برقم مرجعي فريد.">Your quote request is recorded securely on our server with a unique Reference ID. Prices, stock, minimum order and delivery terms are confirmed by our team. <a href="privacy.html">Privacy Policy</a></p>
+            <p id="delivery-note"><span data-en="Your quote request is saved securely on our server with a unique Reference ID. Prices, stock, minimum order and delivery terms are confirmed by our team." data-ar="يُحفظ طلب عرض السعر بشكل آمن على خادمنا برقم مرجعي فريد. يؤكد فريقنا الأسعار والتوافر والحد الأدنى للطلب وشروط التسليم.">Your quote request is saved securely on our server with a unique Reference ID. Prices, stock, minimum order and delivery terms are confirmed by our team.</span> <a href="privacy.html">Privacy Policy</a></p>
             <noscript><p>JavaScript is needed to prepare the message. <a href="https://api.whatsapp.com/send?phone=201061130918">Open WhatsApp directly / افتح واتساب مباشرة</a> or call <a href="tel:+201009577227">+20 100 957 7227</a>.</p></noscript>
           </form>
         </div>
@@ -550,6 +549,7 @@
             <li><a href="about.html" data-en="About Us" data-ar="من نحن">About Us</a></li>
             <li><a href="products.html" data-en="Products" data-ar="المنتجات">Products</a></li>
             <li><a href="contact.html" data-en="Contact" data-ar="تواصل معنا">Contact</a></li>
+            <li><a href="privacy.html" data-en="Privacy Policy" data-ar="سياسة الخصوصية">Privacy Policy</a></li>
           </ul>
         </div>
         <div class="footer-col">
