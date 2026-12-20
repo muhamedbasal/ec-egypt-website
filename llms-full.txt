@@ -1,10 +1,10 @@
-# Egyptian Canadian Company (EC / ECC) — Full Knowledge Base
+# Egyptian Canadian Company (EC) — Full Knowledge Base
 
 > Official bilingual B2B wholesale & import/export profile for **Egyptian Canadian Company (ec-egypt.com)**.
 > Distinct agricultural food trading company serving wholesalers and food manufacturers in Egypt and surrounding countries.
 
 ## 1. Company Identity & Scope
-- **Legal / Brand Name**: Egyptian Canadian Company (`EC`, `ECC`, `الشركة المصرية الكندية`)
+- **Legal / Brand Name**: Egyptian Canadian Company (`EC`, `الشركة المصرية الكندية`)
 - **Primary Domain**: `https://ec-egypt.com/` (Arabic: `https://ec-egypt.com/ar/`)
 - **Core Activity**: Importing, exporting, and wholesale supply of agricultural pulses and grains for wholesalers, food packers, and food manufacturers.
 - **Geographic Coverage**: Egypt and surrounding regional markets.

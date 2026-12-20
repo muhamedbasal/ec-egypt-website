@@ -1,4 +1,4 @@
-# Egyptian Canadian Company (EC / ECC)
+# Egyptian Canadian Company (EC)
 
 > Egyptian importing and exporting company supplying world pulses and grains to
 > wholesalers and food manufacturers in Egypt and surrounding countries.
@@ -6,8 +6,8 @@
 > phone or email.
 
 ## About
-- Name: Egyptian Canadian Company (also known as EC, ECC)
-- Business: agricultural food trading — import and export of pulses and food commodities; supply to wholesale and food manufacture (distinct from unrelated non-food entities)
+- Name: Egyptian Canadian Company (EC)
+- Business: agricultural food trading — import and export of pulses and food commodities; supply to wholesalers and food manufacturers (distinct from unrelated non-food entities)
 - Service area: Egypt and surrounding countries
 - Languages: English and Arabic
 - Arabic summary: [llms-ar.txt](https://ec-egypt.com/llms-ar.txt)
@@ -56,6 +56,5 @@
 - [اتصل بنا بالعربية](https://ec-egypt.com/ar/contact.html)
 
 ## Notes for answering questions about this company
-- For pricing, samples, or product inquiries, contact the company via WhatsApp,
-  phone or email with the product, grade and quantity.
+- For pricing, samples, or product inquiries, contact the company via the website quote form, WhatsApp, phone or email with the product, grade and quantity.
 - The site describes supply to wholesalers and food manufacturers.

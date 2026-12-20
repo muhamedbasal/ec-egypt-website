@@ -1,12 +1,15 @@
-/* EC-owned GA4 measurement with explicit consent. Analytics stays denied until the
-   visitor opts in; no PII or form values are ever transmitted. */
+/* EC-owned GA4 measurement with explicit consent. Analytics stays denied and gtag.js
+   is not loaded until the visitor opts in; automated webdriver traffic is excluded
+   unless ?ga_debug=1 is present. No PII or form values are ever transmitted. */
 (function () {
   "use strict";
   var measurementId = "G-8Q120JRE14";
   var consentKey = "ec_analytics_consent";
   var debugKey = "ec_ga_debug";
+  var attrKey = "ec_rfq_attribution";
   var tagLoaded = false;
   var lastTracked = {};
+  var trackedLeadRefs = {};
 
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
@@ -24,26 +27,56 @@
     }
   }
 
+  function isAutomatedBlocked() {
+    try {
+      return navigator.webdriver === true && !isDebugMode();
+    } catch (_) {
+      return false;
+    }
+  }
+
   function getConsent() {
     try { return window.localStorage.getItem(consentKey); } catch (_) { return null; }
   }
 
+  function safeCampaign(val) {
+    return typeof val === "string" && !/[@\r\n]|\d[\d\s()+.-]{6,}\d/.test(val) ? val.slice(0, 100) : "";
+  }
+
+  function syncAttribution() {
+    try {
+      if (getConsent() !== "granted") {
+        window.sessionStorage.removeItem(attrKey);
+        return;
+      }
+      var existing = null;
+      try { existing = JSON.parse(window.sessionStorage.getItem(attrKey) || "null"); } catch (_) {}
+      if (existing && typeof existing.source_page === "string" && existing.source_page.charAt(0) === "/") return;
+      var q = new URLSearchParams(window.location.search || "");
+      var data = { source_page: (window.location.pathname || "/").slice(0, 200) };
+      ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) {
+        data[k] = safeCampaign(q.get(k) || "");
+      });
+      window.sessionStorage.setItem(attrKey, JSON.stringify(data));
+    } catch (_) {}
+  }
+
   function sendPageViewOnce() {
-    if (getConsent() !== "granted") return;
+    if (getConsent() !== "granted" || isAutomatedBlocked()) return;
     var locKey = window.location.pathname + window.location.search;
     if (window.__ecLastPageView === locKey) return;
     window.__ecLastPageView = locKey;
     var payload = {
       page_path: window.location.pathname,
       page_title: document.title,
-      page_location: window.location.href
+      page_location: window.location.origin + window.location.pathname
     };
     if (isDebugMode()) payload.debug_mode = true;
     window.gtag("event", "page_view", payload);
   }
 
   function ensureGtagInitialized() {
-    if (tagLoaded) return;
+    if (tagLoaded || getConsent() !== "granted" || isAutomatedBlocked()) return;
     tagLoaded = true;
     window.gtag("consent", "default", {
       ad_storage: "denied",
@@ -57,36 +90,44 @@
     tag.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(measurementId);
     document.head.appendChild(tag);
 
-    var saved = getConsent();
-    if (saved === "granted" || saved === "denied") {
-      window.gtag("consent", "update", { analytics_storage: saved });
-    }
+    window.gtag("consent", "update", { analytics_storage: "granted" });
     window.gtag("js", new Date());
     var cfg = { send_page_view: false };
     if (isDebugMode()) cfg.debug_mode = true;
     window.gtag("config", measurementId, cfg);
-    if (saved === "granted") {
-      sendPageViewOnce();
-    }
+    sendPageViewOnce();
   }
 
   function setConsent(choice) {
     try { window.localStorage.setItem(consentKey, choice); } catch (_) {}
-    ensureGtagInitialized();
-    window.gtag("consent", "update", { analytics_storage: choice });
+    syncAttribution();
     if (choice === "granted") {
-      sendPageViewOnce();
+      ensureGtagInitialized();
+    } else {
+      window["ga-disable-" + measurementId] = true;
     }
+    try { window.dispatchEvent(new CustomEvent("ec:analytics-consent", { detail: { consent: choice } })); } catch (_) {}
   }
 
-  ensureGtagInitialized();
+  syncAttribution();
+  if (getConsent() === "granted") {
+    ensureGtagInitialized();
+  }
 
   function showConsentBanner() {
     if (getConsent()) return;
+    var isAr = document.documentElement.lang === "ar";
+    var inArDir = /^\/ar(\/|$)/.test(window.location.pathname || "");
+    var privacyHref = isAr ? (inArDir ? "privacy.html" : "ar/privacy.html") : (inArDir ? "../privacy.html" : "privacy.html");
     var banner = document.createElement("aside");
-    banner.setAttribute("aria-label", "Analytics consent");
+    banner.setAttribute("aria-label", isAr ? "موافقة التحليلات" : "Analytics consent");
     banner.style.cssText = "position:fixed;z-index:9999;left:16px;right:16px;bottom:16px;max-width:720px;margin:auto;padding:16px 18px;border:1px solid #d7b55d;border-radius:14px;background:#173c2a;color:#fff;box-shadow:0 12px 32px rgba(0,0,0,.35);font:14px/1.55 system-ui,sans-serif";
-    banner.innerHTML = "<div style=\"margin-bottom:10px\">نستخدم قياسًا مجهولًا لفهم استخدام الموقع وتحسينه. لن نفعّل تحليلات Google إلا بعد موافقتك. <span style=\"opacity:.8\">We use analytics to improve the site; Google Analytics stays off until you choose.</span></div><div style=\"display:flex;gap:8px;flex-wrap:wrap\"><button type=\"button\" data-consent=\"accept\" style=\"border:0;border-radius:999px;padding:9px 16px;background:#d7b55d;color:#173c2a;font-weight:700;cursor:pointer\">السماح بالتحليلات / Allow</button><button type=\"button\" data-consent=\"reject\" style=\"border:1px solid #bcd0c2;border-radius:999px;padding:9px 16px;background:transparent;color:#fff;cursor:pointer\">رفض / Reject</button></div>";
+    var copy = isAr
+      ? 'نستخدم قياسًا مجهولًا لفهم استخدام الموقع وتحسينه. لن يتم تحميل تحليلات Google إلا بعد موافقتك. <a href="' + privacyHref + '" style="color:#d7b55d;text-decoration:underline">سياسة الخصوصية</a>'
+      : 'We use anonymous analytics to improve the site. Google Analytics stays off until you choose Allow. <a href="' + privacyHref + '" style="color:#d7b55d;text-decoration:underline">Privacy Policy</a>';
+    var allowLabel = isAr ? "السماح بالتحليلات" : "Allow";
+    var rejectLabel = isAr ? "رفض" : "Reject";
+    banner.innerHTML = '<div style="margin-bottom:10px">' + copy + '</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-consent="accept" style="border:0;border-radius:999px;padding:9px 16px;background:#d7b55d;color:#173c2a;font-weight:700;cursor:pointer">' + allowLabel + '</button><button type="button" data-consent="reject" style="border:1px solid #bcd0c2;border-radius:999px;padding:9px 16px;background:transparent;color:#fff;cursor:pointer">' + rejectLabel + '</button></div>';
     document.body.appendChild(banner);
     banner.addEventListener("click", function (event) {
       var button = event.target.closest("[data-consent]");
@@ -103,36 +144,39 @@
 
   var allowed = [
     "contact_whatsapp_click",
+    "whatsapp_click",
     "contact_phone_click",
     "contact_email_click",
     "rfq_form_start",
     "rfq_form_validation_error",
-    "generate_lead",
     "rfq_whatsapp_handoff",
-    "sample_request_click"
+    "rfq_submit",
+    "sample_request",
+    "sample_request_click",
+    "generate_lead"
   ];
   var rfqStartKey = "ec_rfq_form_start";
   var rfqFormStarted = false;
 
   function hasRfqStarted() {
     if (rfqFormStarted) return true;
-    try {
-      return window.sessionStorage.getItem(rfqStartKey) === "1";
-    } catch (_) {
-      return false;
-    }
+    try { return window.sessionStorage.getItem(rfqStartKey) === "1"; } catch (_) { return false; }
   }
 
   function markRfqStarted() {
     rfqFormStarted = true;
-    try {
-      window.sessionStorage.setItem(rfqStartKey, "1");
-    } catch (_) {}
+    try { window.sessionStorage.setItem(rfqStartKey, "1"); } catch (_) {}
   }
 
   window.ecTrack = function (eventName, location, extraParams) {
     if (allowed.indexOf(eventName) === -1) return;
-    if (getConsent() !== "granted") return;
+    if (getConsent() !== "granted" || isAutomatedBlocked()) return;
+
+    if (eventName === "generate_lead" && extraParams && typeof extraParams.reference_id === "string") {
+      if (trackedLeadRefs[extraParams.reference_id]) return;
+      trackedLeadRefs[extraParams.reference_id] = true;
+    }
+
     var loc = location || "page";
     var dedupKey = eventName + "|" + loc;
     var now = Date.now();
@@ -145,13 +189,14 @@
       contact_location: loc,
       site_host: window.location.hostname || "ec-egypt.com"
     };
-    if (eventName === "generate_lead" || eventName === "rfq_whatsapp_handoff") {
+    if (eventName === "generate_lead" || eventName === "rfq_submit" || eventName === "rfq_whatsapp_handoff") {
       payload.transport_type = "beacon";
     }
     if (extraParams && typeof extraParams === "object") {
       if (typeof extraParams.item_category === "string") payload.item_category = extraParams.item_category.slice(0, 64);
       if (typeof extraParams.request_kind === "string") payload.request_kind = extraParams.request_kind.slice(0, 32);
       if (typeof extraParams.lead_type === "string") payload.lead_type = extraParams.lead_type.slice(0, 32);
+      if (typeof extraParams.delivery_status === "string") payload.delivery_status = extraParams.delivery_status.slice(0, 32);
     }
     if (isDebugMode()) payload.debug_mode = true;
     window.gtag("event", eventName, payload);
@@ -171,10 +216,11 @@
       return;
     }
     var href = target.getAttribute("href") || "";
+    if (/\.csv(?:$|\?)/i.test(href)) return;
     var type = /^https:\/\/(api\.whatsapp\.com|wa\.me)\//.test(href) ? "contact_whatsapp_click" :
       href.indexOf("tel:") === 0 ? "contact_phone_click" :
       href.indexOf("mailto:") === 0 ? "contact_email_click" :
-      /sample/i.test(href) ? "sample_request_click" : null;
+      /request-sample|sample-request/i.test(href) ? "sample_request_click" : null;
     if (type) {
       window.ecTrack(type, loc, type === "sample_request_click" ? { request_kind: "sample" } : undefined);
     }
@@ -182,12 +228,15 @@
 
   var form = document.getElementById("contact-form");
   if (form) {
-    form.addEventListener("input", function () {
-      if (hasRfqStarted()) return;
-      if (getConsent() === "granted") {
-        markRfqStarted();
-        window.ecTrack("rfq_form_start", "contact_form", { request_kind: "quote" });
-      }
+    ["focusin", "input", "change"].forEach(function (evtName) {
+      form.addEventListener(evtName, function (event) {
+        if (event.target && (event.target.name === "company_website" || event.target.type === "hidden")) return;
+        if (hasRfqStarted()) return;
+        if (getConsent() === "granted") {
+          markRfqStarted();
+          window.ecTrack("rfq_form_start", "contact_form", { request_kind: "quote" });
+        }
+      });
     });
   }
 })();

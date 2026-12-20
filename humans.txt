@@ -1,5 +1,5 @@
 /* TEAM */
-Company: Egyptian Canadian Company (EC / ECC)
+Company: Egyptian Canadian Company (EC)
 Contact: info@ec-egypt.com
 Location: Egypt
 

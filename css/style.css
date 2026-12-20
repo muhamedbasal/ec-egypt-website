@@ -469,5 +469,8 @@ html:not(.nav-ready) .nav-toggle { display:none; }
 picture { display: contents; }
 .rfq-status { margin-top: 16px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface, #f7f9f7); display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 .rfq-status[data-state="sent"] { border-color: #1b6b42; background: #edf7f1; }
+.rfq-status[data-state="error"] { border-color: #b42318; background: #fef3f2; color: #7a271a; }
 .rfq-status[data-state="whatsapp"] { border-color: #d7b55d; background: #fbf8ee; }
 .rfq-status p { margin: 0; font-size: .95rem; }
+.rfq-status__actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }

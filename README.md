@@ -1,6 +1,6 @@
 # Egyptian Canadian Company — Website (ec-egypt.com)
 
-A clean, fast, mobile-first **static** website for Egyptian Canadian Company (EC / ECC),
+A clean, fast, mobile-first **static** website for Egyptian Canadian Company (EC),
 an agricultural import/export company specialising in world pulses.
 
 Plain **HTML5 + CSS3 + vanilla JS** — no build step, no backend, no database.

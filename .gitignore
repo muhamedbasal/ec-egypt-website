@@ -2,3 +2,7 @@
 dist
 .env
 .DS_Store
+.codegraph/
+api/_storage/*.jsonl
+api/_storage/*.json
+api/_storage/*.key

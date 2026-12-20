@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- EC-owned GA4 measurement is initialized by js/measurement.min.js?v=20261215 after consent. -->
+<!-- EC-owned GA4 measurement is initialized by js/measurement.min.js?v=20261220 after consent. -->
 
   <title>Contact Us | Egyptian Canadian Company</title>
   <meta name="description" content="Request wholesale pulse and grain quotes by product, quantity, delivery city, origin and packaging. Add sample or lot details, then review in WhatsApp.">
@@ -38,7 +38,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="css/style.min.css?v=20261215">
+  <link rel="stylesheet" href="css/style.min.css?v=20261220">
 
   <script type="application/ld+json">
   {
@@ -53,6 +53,8 @@
       "email": "info@ec-egypt.com",
       "telephone": "+201009577227",
       "sameAs": ["https://www.facebook.com/basalfactory"],
+      "hasMap": "https://www.google.com/maps/place/%D9%85%D8%B5%D9%86%D8%B9+%D8%A8%D8%B5%D9%84+%D9%84%D8%AA%D8%AC%D9%87%D9%8A%D8%B2+%D8%A7%D9%84%D8%AD%D8%A7%D8%B5%D9%84%D8%A7%D8%AA+%D8%A7%D9%84%D8%B2%D8%B1%D8%A7%D8%B9%D9%8A%D8%A9/@31.4210121,31.7010157,18z/data=!4m5!3m4!1s0x14f9e395caada759:0x1bf4e31dd2234369!8m2!3d31.4210117!4d31.6995833",
+      "geo": { "@type": "GeoCoordinates", "latitude": 31.4210117, "longitude": 31.6995833 },
       "contactPoint": [
         { "@type": "ContactPoint", "telephone": "+201009577227", "contactType": "sales", "availableLanguage": ["en","ar"] },
         { "@type": "ContactPoint", "telephone": "+201061130918", "contactType": "customer support", "availableLanguage": ["en","ar"] }
@@ -119,6 +121,7 @@
             </ul>
           </li>
           <li><a href="contact.html" aria-current="page" data-en="Contact" data-ar="تواصل معنا">Contact</a></li>
+            <li><a href="privacy.html" data-en="Privacy Policy" data-ar="سياسة الخصوصية">Privacy Policy</a></li>
           <li><a class="btn btn--dark btn--sm nav-cta" href="contact.html" data-en="Get a Quote" data-ar="اطلب عرض سعر">Get a Quote</a></li>
         </ul>
       </nav>
@@ -145,11 +148,16 @@
         <div class="form-card reveal">
           <span class="eyebrow" data-en="Send a message" data-ar="أرسل رسالة">Send a message</span>
           <h2 data-en="Let's work together" data-ar="لنعمل معاً">Let's work together</h2>
-          <p style="color:var(--muted); margin:8px 0 24px;" data-en="Prepare your inquiry below, then open WhatsApp to review and send it." data-ar="جهّز استفسارك أدناه، ثم افتح واتساب لمراجعة الرسالة وإرسالها.">Prepare your inquiry below, then open WhatsApp to review and send it.</p>
+          <p style="color:var(--muted); margin:8px 0 24px;" data-en="Submit your inquiry directly to our sales desk with a Reference ID, or use WhatsApp as an optional channel." data-ar="جهّز استفسارك أدناه، ثم افتح واتساب لمراجعة الرسالة وإرسالها.">Prepare your inquiry below, then open WhatsApp to review and send it.</p>
 
-          <!-- No form backend: this form prepares a message for the visitor to send. -->
-          <form id="contact-form" class="form" data-delivery="whatsapp" action="https://api.whatsapp.com/send" method="get" aria-describedby="delivery-note">
-            <input type="hidden" name="phone" value="201061130918">
+          <form id="contact-form" class="form" data-delivery="server" data-rfq-endpoint="/api/rfq.php" action="/api/rfq.php" method="post" aria-describedby="delivery-note">
+            <div class="hp-field" aria-hidden="true"><label for="company_website">Website</label><input id="company_website" name="company_website" type="text" tabindex="-1" autocomplete="off"></div>
+            <input type="hidden" name="language" value="en">
+            <input type="hidden" name="source_page" value="">
+            <input type="hidden" name="utm_source" value="">
+            <input type="hidden" name="utm_medium" value="">
+            <input type="hidden" name="utm_campaign" value="">
+            <input type="hidden" name="utm_content" value="">
             <div class="row">
               <div class="field">
                 <label for="first_name" data-en="First Name (required)" data-ar="الاسم الأول (مطلوب)">First Name (required)</label>
@@ -202,9 +210,10 @@
               <textarea id="message" name="message" maxlength="2000"></textarea>
             </div>
             <div class="form__actions">
-              <button class="btn btn--primary" type="submit" disabled data-en="Review in WhatsApp" data-ar="راجع الرسالة في واتساب">Review in WhatsApp</button>
+              <button class="btn btn--primary" type="submit" data-en="Send Quote Request" data-ar="إرسال طلب عرض السعر">Send Quote Request</button>
+              <a id="wa-fallback" class="btn btn--wa" href="https://api.whatsapp.com/send?phone=201061130918" target="_blank" rel="noopener" data-en="Or send via WhatsApp" data-ar="أو أرسل عبر واتساب">Or send via WhatsApp</a>
             </div>
-            <p id="delivery-note" data-en="Opening WhatsApp does not send your inquiry. Review the details and press Send in WhatsApp. Prices, stock, minimum order and delivery terms are confirmed by our team." data-ar="فتح واتساب لا يرسل استفسارك. راجع التفاصيل واضغط إرسال داخل واتساب. يؤكد فريقنا الأسعار والتوافر والحد الأدنى للطلب وشروط التسليم.">Opening WhatsApp does not send your inquiry. Review the details and press Send in WhatsApp. Prices, stock, minimum order and delivery terms are confirmed by our team.</p>
+            <p id="delivery-note" data-en="Your quote request is saved securely on our server with a unique Reference ID." data-ar="يُحفظ طلب عرض السعر بشكل آمن على خادمنا برقم مرجعي فريد.">Your quote request is saved securely on our server with a unique Reference ID. Prices, stock, minimum order and delivery terms are confirmed by our team. <a href="privacy.html">Privacy Policy</a></p>
             <noscript><p>JavaScript is needed to prepare the message. <a href="https://api.whatsapp.com/send?phone=201061130918">Open WhatsApp directly / افتح واتساب مباشرة</a> or call <a href="tel:+201009577227">+20 100 957 7227</a>.</p></noscript>
           </form>
         </div>
@@ -287,13 +296,7 @@
 
   <button class="to-top" aria-label="Back to top" data-aria-en="Back to top" data-aria-ar="العودة للأعلى"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8l6 6-1.4 1.4L12 10.8l-4.6 4.6L6 14z"/></svg></button>
 
-  <div id="ck-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;background:var(--green);color:var(--white);padding:14px 24px;font-size:.85rem;z-index:9999;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
-    <span data-en="This site uses only technical cookies necessary for operation. No tracking or analytics cookies are set without consent." data-ar="يستخدم هذا الموقع فقط ملفات تعريف ارتباط تقنية ضرورية للتشغيل. لا نضع أي ملفات تعريف ارتباط للتتبع أو التحليلات دون موافقتك.">This site uses only technical cookies necessary for operation. No tracking or analytics cookies are set without consent.</span>
-    <button type="button" onclick="localStorage.setItem('ck_ack','1');document.getElementById('ck-banner').style.display='none'" style="background:var(--gold-bright);color:var(--ink);border:none;padding:8px 20px;border-radius:var(--radius);cursor:pointer;font-weight:600;white-space:nowrap" data-en="OK" data-ar="حسناً">OK</button>
-  </div>
-  <script>(function(){if(!localStorage.getItem('ck_ack')){var b=document.getElementById('ck-banner');if(b)b.style.display='flex';}})();</script>
-
-  <script src="js/measurement.min.js?v=20261215" defer></script>
-  <script src="js/main.min.js?v=20261215" defer></script>
+  <script src="js/measurement.min.js?v=20261220" defer></script>
+  <script src="js/main.min.js?v=20261220" defer></script>
 </body>
 </html>
