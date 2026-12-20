@@ -31,7 +31,10 @@ const forbiddenPatterns = [
   /\bECC\b/,
   /id="ck-banner"/,
   /رقم الجوال/,
-  /food manufacture\b/
+  /food manufacture\b/,
+  /01009577227/,
+  /201009577227/,
+  /100\s*957\s*7227/
 ];
 
 for (const file of htmlFiles) {
@@ -70,6 +73,13 @@ for (const file of htmlFiles) {
     assert.ok(/<p id="delivery-note">[\s\S]*?href="privacy\.html"/.test(html), `${rel} #delivery-note must link to privacy.html`);
   }
 
+  // Validate new primary phone 01111063939 and preserved WhatsApp 201061130918 on non-404 pages
+  if (!rel.endsWith('404.html')) {
+    assert.ok(html.includes('01111063939'), `${rel} missing primary phone 01111063939`);
+    assert.ok(html.includes('+201111063939'), `${rel} missing tel:+201111063939`);
+    assert.ok(html.includes('201061130918'), `${rel} missing WhatsApp 201061130918`);
+  }
+
   // Validate AR pages have no English ?product=
   if (rel.startsWith('ar/')) {
     const enProductMatch = html.match(/\?product=(?:Lupine|Chickpeas|Faba|Split|Whole|Yellow|Australian|English|Lithuanian)/);
@@ -99,13 +109,38 @@ assert.ok(!/\n\s{2}ensureGtagInitialized\(\);/.test(meas), 'measurement.js must 
 const mainJs = fs.readFileSync(path.join(root, 'js/main.js'), 'utf8');
 assert.ok(mainJs.includes('data-rfq-retry'), 'main.js must offer retry button on failure');
 assert.ok(mainJs.includes('rfq_submit'), 'main.js must fire rfq_submit on confirmed server receipt');
+assert.ok(mainJs.includes('validateContactMethod'), 'main.js must enforce valid email or phone');
 
-// Validate api/rfq.php and .htaccess
+const mainMinJs = fs.readFileSync(path.join(root, 'js/main.min.js'), 'utf8');
+assert.ok(mainMinJs.includes('validateContactMethod'), 'main.min.js must be rebuilt with validateContactMethod');
+
+// Validate homepage quick-rfq forms have both email and tel inputs
+for (const hp of ['index.html', 'ar/index.html']) {
+  const hpHtml = fs.readFileSync(path.join(root, hp), 'utf8');
+  assert.ok(/name="email"/.test(hpHtml) && /name="tel"/.test(hpHtml), `${hp} quick-rfq must include both email and tel`);
+  assert.ok(hpHtml.includes('js/main.min.js?v=20261221'), `${hp} must reference cache-busted main.min.js?v=20261221`);
+}
+
+// Validate llms files use 01111063939 / +20 111 106 3939 and zero 01009577227
+for (const lf of ['llms.txt', 'llms-ar.txt', 'llms-full.txt']) {
+  const lc = fs.readFileSync(path.join(root, lf), 'utf8');
+  assert.equal(/01009577227|100\s*957\s*7227/.test(lc), false, `${lf} must not contain Admiral phone`);
+  assert.ok(/01111063939|111\s*106\s*3939/.test(lc), `${lf} must contain 01111063939`);
+}
+
+// Validate api/rfq.php, tools/rfq-resend-failed.php, and .htaccess
 const rfqPhp = fs.readFileSync(path.join(root, 'api/rfq.php'), 'utf8');
 assert.ok(rfqPhp.includes('flock($logFp, LOCK_EX)'), 'api/rfq.php must lock file on append');
 assert.ok(rfqPhp.includes('JSON_UNESCAPED_UNICODE'), 'api/rfq.php must preserve Arabic UTF-8');
 assert.ok(rfqPhp.includes('company_website'), 'api/rfq.php must check honeypot');
+assert.ok(rfqPhp.includes("is_scalar($data['company_website'])"), 'api/rfq.php must guard scalar honeypot');
+assert.ok(rfqPhp.includes("'contact_required'"), 'api/rfq.php must enforce email or phone');
+assert.ok(rfqPhp.includes("'invalid_tel'"), 'api/rfq.php must validate tel');
+assert.ok(rfqPhp.includes('mail-retry-queue.jsonl'), 'api/rfq.php must queue failed emails for recovery');
 assert.ok(fs.existsSync(path.join(root, 'api/_storage/.htaccess')), 'api/_storage/.htaccess must exist');
+
+const resendPhp = fs.readFileSync(path.join(root, 'tools/rfq-resend-failed.php'), 'utf8');
+assert.ok(resendPhp.includes("PHP_SAPI !== 'cli'"), 'tools/rfq-resend-failed.php must block non-CLI execution with 403');
 
 const htaccess = fs.readFileSync(path.join(root, '.htaccess'), 'utf8');
 assert.ok(htaccess.includes('Options -Indexes'));

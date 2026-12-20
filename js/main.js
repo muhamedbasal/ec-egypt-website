@@ -313,11 +313,63 @@
     return "https://api.whatsapp.com/send?phone=" + WA_PHONE + "&text=" + encodeURIComponent(lines.join("\n"));
   }
 
+  function validateContactMethod(form) {
+    var emailInput = form.elements["email"];
+    var telInput = form.elements["tel"];
+    var emailVal = emailInput ? emailInput.value.trim() : "";
+    var telVal = telInput ? telInput.value.trim() : "";
+    var isAr = document.documentElement.lang === "ar";
+
+    if (emailInput) emailInput.removeAttribute("aria-invalid");
+    if (telInput) telInput.removeAttribute("aria-invalid");
+
+    var emailValid = emailVal !== "" && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal) && (!emailInput || emailInput.validity.valid);
+    var telDigits = telVal.replace(/\D/g, "");
+    var telValid = telVal !== "" && /^\+?[\d\s\-().]{7,25}$/.test(telVal) && telDigits.length >= 7 && telDigits.length <= 20;
+
+    if (emailVal !== "" && !emailValid) {
+      if (emailInput) emailInput.setAttribute("aria-invalid", "true");
+      return {
+        ok: false,
+        target: emailInput || telInput,
+        message: isAr ? "يرجى إدخال بريد إلكتروني صحيح." : "Please enter a valid email address."
+      };
+    }
+    if (telVal !== "" && !telValid) {
+      if (telInput) telInput.setAttribute("aria-invalid", "true");
+      return {
+        ok: false,
+        target: telInput || emailInput,
+        message: isAr ? "يرجى إدخال رقم هاتف صحيح (7 إلى 20 رقمًا)." : "Please enter a valid phone number (7 to 20 digits)."
+      };
+    }
+    if (!emailValid && !telValid) {
+      if (emailInput) emailInput.setAttribute("aria-invalid", "true");
+      if (telInput) telInput.setAttribute("aria-invalid", "true");
+      return {
+        ok: false,
+        target: emailInput || telInput,
+        message: isAr
+          ? "يرجى إدخال بريد إلكتروني صحيح أو رقم هاتف صالح واحد على الأقل."
+          : "Please provide at least one valid email address or phone number."
+      };
+    }
+    return { ok: true };
+  }
+
   var waFallback = document.getElementById("wa-fallback");
   if (waFallback && contactForm) {
     waFallback.addEventListener("click", function (e) {
       if (!contactForm.reportValidity()) {
         e.preventDefault();
+        if (window.ecTrack) window.ecTrack("rfq_form_validation_error", "contact_form", { request_kind: "quote" });
+        return;
+      }
+      var contactCheck = validateContactMethod(contactForm);
+      if (!contactCheck.ok) {
+        e.preventDefault();
+        showRfqStatus(contactForm, "error", "", { errorMessage: contactCheck.message, hideRetry: true });
+        if (contactCheck.target && typeof contactCheck.target.focus === "function") contactCheck.target.focus();
         if (window.ecTrack) window.ecTrack("rfq_form_validation_error", "contact_form", { request_kind: "quote" });
         return;
       }
@@ -427,6 +479,9 @@
         ? "تعذر إرسال الطلب حاليًا. بياناتك محفوظة كما هي — يمكنك إعادة المحاولة أو المتابعة عبر واتساب."
         : "Could not submit your request right now. Your entries are preserved — you can retry or continue via WhatsApp.");
       statusEl.appendChild(msg);
+      if (details && details.hideRetry) {
+        return;
+      }
       var errActions = document.createElement("div");
       errActions.className = "rfq-status__actions";
       var retryBtn = document.createElement("button");
@@ -486,8 +541,12 @@
     window.addEventListener("ec:analytics-consent", function () { syncHiddenAttribution(contactForm); });
 
     ["input", "change"].forEach(function (evtName) {
-      contactForm.addEventListener(evtName, function () {
+      contactForm.addEventListener(evtName, function (evt) {
         activeIdempotencyKey = makeIdempotencyKey();
+        if (evt.target && (evt.target.name === "email" || evt.target.name === "tel")) {
+          if (contactForm.elements["email"]) contactForm.elements["email"].removeAttribute("aria-invalid");
+          if (contactForm.elements["tel"]) contactForm.elements["tel"].removeAttribute("aria-invalid");
+        }
       });
     });
 
@@ -505,6 +564,13 @@
       var lotField = contactForm.elements["lot_specification"] || contactForm.elements["lot"];
       var hasSample = Boolean(lotField && lotField.value && lotField.value.trim());
       var requestKind = hasSample ? "sample" : "quote";
+      var contactCheck = validateContactMethod(contactForm);
+      if (!contactCheck.ok) {
+        showRfqStatus(contactForm, "error", "", { errorMessage: contactCheck.message, hideRetry: true, requestKind: requestKind });
+        if (contactCheck.target && typeof contactCheck.target.focus === "function") contactCheck.target.focus();
+        if (window.ecTrack) window.ecTrack("rfq_form_validation_error", "contact_form", { request_kind: requestKind });
+        return;
+      }
       var waUrl = buildWaLink(contactForm);
       var endpoint = (contactForm.getAttribute("data-rfq-endpoint") || "").trim();
 

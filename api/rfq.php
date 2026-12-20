@@ -63,7 +63,9 @@ if (!is_array($data)) {
 $lang = (isset($data['language']) && $data['language'] === 'ar') ? 'ar' : 'en';
 
 // Honeypot check: return benign 200 without storing or emailing
-$honeypot = trim((string) ($data['company_website'] ?? ''));
+$honeypot = (isset($data['company_website']) && is_scalar($data['company_website']))
+    ? trim((string) $data['company_website'])
+    : '';
 if ($honeypot !== '') {
     ec_respond(200, [
         'ok' => true,
@@ -122,13 +124,40 @@ if ($product === '') $missing[] = 'product';
 if ($quantity === '') $missing[] = 'quantity';
 if ($destination === '') $missing[] = 'destination';
 
-if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+$hasValidEmail = ($email !== '' && filter_var($email, FILTER_VALIDATE_EMAIL) !== false);
+$telDigits = preg_replace('/\D+/', '', $tel) ?? '';
+$hasValidTel = ($tel !== '' && preg_match('/^\+?[\d\s\-().]{7,25}$/', $tel) === 1 && strlen($telDigits) >= 7 && strlen($telDigits) <= 20);
+
+if ($email !== '' && !$hasValidEmail) {
     ec_respond(422, [
         'ok' => false,
         'error' => 'invalid_email',
+        'fields' => ['email'],
         'message' => $lang === 'ar'
-            ? 'يرجى إدخال بريد إلكتروني صحيح أو تركه فارغاً.'
-            : 'Please enter a valid email address or leave it blank.',
+            ? 'يرجى إدخال بريد إلكتروني صحيح.'
+            : 'Please enter a valid email address.',
+    ]);
+}
+
+if ($tel !== '' && !$hasValidTel) {
+    ec_respond(422, [
+        'ok' => false,
+        'error' => 'invalid_tel',
+        'fields' => ['tel'],
+        'message' => $lang === 'ar'
+            ? 'يرجى إدخال رقم هاتف صحيح (7 إلى 20 رقمًا).'
+            : 'Please enter a valid phone number (7 to 20 digits).',
+    ]);
+}
+
+if (!$hasValidEmail && !$hasValidTel) {
+    ec_respond(422, [
+        'ok' => false,
+        'error' => 'contact_required',
+        'fields' => ['email', 'tel'],
+        'message' => $lang === 'ar'
+            ? 'يرجى إدخال بريد إلكتروني صحيح أو رقم هاتف صالح واحد على الأقل.'
+            : 'Please provide at least one valid email address or phone number.',
     ]);
 }
 
@@ -357,7 +386,7 @@ if ($email !== '') {
 }
 $emailNotified = @mail($to, $encodedSubject, $mailBody, implode("\r\n", $headers), '-f noreply@ec-egypt.com');
 
-// Record mail delivery status separately
+// Record mail delivery status separately, and queue failed notifications for CLI recovery/resend
 $mailLogFile = $storageDir . DIRECTORY_SEPARATOR . 'mail-status.jsonl';
 if ($mFp = @fopen($mailLogFile, 'ab')) {
     flock($mFp, LOCK_EX);
@@ -365,11 +394,33 @@ if ($mFp = @fopen($mailLogFile, 'ab')) {
         'reference_id' => $referenceId,
         'at' => gmdate('c'),
         'mail_sent' => (bool) $emailNotified,
-    ]) . "\n");
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n");
     fflush($mFp);
     flock($mFp, LOCK_UN);
     fclose($mFp);
     @chmod($mailLogFile, 0600);
+}
+
+if (!$emailNotified) {
+    $retryQueueFile = $storageDir . DIRECTORY_SEPARATOR . 'mail-retry-queue.jsonl';
+    if ($rFp = @fopen($retryQueueFile, 'ab')) {
+        flock($rFp, LOCK_EX);
+        fwrite($rFp, json_encode([
+            'reference_id' => $referenceId,
+            'queued_at_utc' => gmdate('c'),
+            'last_attempt_utc' => gmdate('c'),
+            'to' => $to,
+            'subject' => $subjectText,
+            'body' => $mailBody,
+            'reply_to' => $email !== '' ? $safeReply : '',
+            'attempts' => 1,
+            'status' => 'pending',
+        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n");
+        fflush($rFp);
+        flock($rFp, LOCK_UN);
+        fclose($rFp);
+        @chmod($retryQueueFile, 0600);
+    }
 }
 
 @file_put_contents($dedupFile, json_encode([

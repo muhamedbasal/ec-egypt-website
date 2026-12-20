@@ -114,7 +114,7 @@ GLOBAL ELEMENTS (every page)
 
 **Top contact bar:**
 - Text: "Have a question?"
-- Phone: `01009577227` → link `tel:+201009577227`
+- Phone: `01111063939` → link `tel:+20 111 106 3939`
 - WhatsApp: link `https://api.whatsapp.com/send?phone=201061130918`
 
 **Header navigation:**
@@ -261,7 +261,7 @@ PAGE 4 — CONTACT (contact.html)
 > a "Send via WhatsApp" button that opens WhatsApp with the message.
 
 **Contact details block:**
-- Phone: 01009577227 (`tel:+201009577227`)
+- Phone: 01111063939 (`tel:+20 111 106 3939`)
 - WhatsApp: +20 106 113 0918
 - Facebook: facebook.com/basalfactory
 - Location: embed a Google Map or link to `https://goo.gl/maps/5za31Y7hW6uAE3yUA`
@@ -283,7 +283,7 @@ The old site was invisible to Google. The new one must be fully indexable:
 3. Every page: unique `<title>` and `<meta name="description">` (provided above).
 4. **sitemap.xml** listing all 4 pages.
 5. **Open Graph + Twitter Card** meta tags on every page (og:title, og:description, og:image, og:url, og:type).
-6. **JSON-LD structured data** on the home page using schema.org `Organization` (name: Egyptian Canadian Company, url, logo, telephone +201009577227, sameAs Facebook, address Egypt).
+6. **JSON-LD structured data** on the home page using schema.org `Organization` (name: Egyptian Canadian Company, url, logo, telephone +20 111 106 3939, sameAs Facebook, address Egypt).
 7. Semantic HTML5: one `<h1>` per page, proper `<header>/<nav>/<main>/<section>/<footer>`, descriptive `alt` text on every image.
 8. Canonical `<link rel="canonical">` on every page.
 9. `lang="en"` on the html element; mark Arabic inline blocks with `lang="ar" dir="rtl"`.

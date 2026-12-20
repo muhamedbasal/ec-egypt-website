@@ -53,7 +53,7 @@
     "name": "الشركة المصرية الكندية",
     "alternateName": "Egyptian Canadian Company",
     "email": "info@ec-egypt.com",
-    "telephone": "+201009577227",
+    "telephone": "+20 111 106 3939",
     "sameAs": [
       "https://www.facebook.com/basalfactory"
     ],
@@ -62,7 +62,7 @@
     "contactPoint": [
       {
         "@type": "ContactPoint",
-        "telephone": "+201009577227",
+        "telephone": "+20 111 106 3939",
         "contactType": "sales",
         "availableLanguage": [
           "en",
@@ -110,9 +110,9 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-2h2zm0-4h-2c0-3 3-2.7 3-5a1.5 1.5 0 0 0-3 0H9a3.5 3.5 0 0 1 7 0c0 2.8-3 3-3 5z"/></svg>
         <span data-en="Have a question?" data-ar="عندك استفسار؟">عندك استفسار؟</span>
       </span>
-      <a href="tel:+201009577227" aria-label="اتصل بنا" data-aria-en="Call us" data-aria-ar="اتصل بنا">
+      <a href="tel:+201111063939" aria-label="اتصل بنا" data-aria-en="Call us" data-aria-ar="اتصل بنا">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.9 15.9 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .6 3.6 1 1 0 0 1-.25 1z"/></svg>
-        01009577227
+        01111063939
       </a>
       <span class="topbar__sep" aria-hidden="true"></span>
       <a href="https://api.whatsapp.com/send?phone=201061130918" target="_blank" rel="noopener" aria-label="واتساب">
@@ -178,7 +178,7 @@
         <div class="form-card reveal">
           <span class="eyebrow" data-en="Send a message" data-ar="أرسل رسالة">أرسل رسالة</span>
           <h2 data-en="Let's work together" data-ar="لنعمل معاً">لنعمل معاً</h2>
-          <p style="color:var(--muted); margin:8px 0 24px;" data-en="Submit your inquiry directly to our sales desk with a Reference ID, or use WhatsApp as an optional channel." data-ar="أرسل طلب عرض السعر مباشرة إلى فريق المبيعات برقم مرجعي فوري، أو استخدم واتساب كخيار إضافي.">جهّز استفسارك أدناه، ثم افتح واتساب لمراجعة الرسالة وإرسالها.</p>
+          <p style="color:var(--muted); margin:8px 0 24px;" data-en="Submit your inquiry directly to our sales desk with a Reference ID, or use WhatsApp as an optional channel." data-ar="أرسل طلب عرض السعر مباشرة إلى فريق المبيعات برقم مرجعي فوري، أو استخدم واتساب كخيار إضافي.">أرسل طلب عرض السعر مباشرة إلى فريق المبيعات برقم مرجعي فوري، أو استخدم واتساب كخيار إضافي.</p>
 
           <form id="contact-form" class="form" data-delivery="server" data-rfq-endpoint="/api/rfq.php" action="/api/rfq.php" method="post" aria-describedby="delivery-note">
             <div class="hp-field" aria-hidden="true"><label for="company_website">Website</label><input id="company_website" name="company_website" type="text" tabindex="-1" autocomplete="off"></div>
@@ -200,14 +200,15 @@
             </div>
             <div class="row">
               <div class="field">
-                <label for="email" data-en="Email Address (optional)" data-ar="البريد الإلكتروني (اختياري)">البريد الإلكتروني (اختياري)</label>
-                <input id="email" name="email" type="email" autocomplete="email">
+                <label for="email" data-en="Email Address (email or phone required)" data-ar="البريد الإلكتروني (مطلوب بريد أو هاتف)">البريد الإلكتروني (مطلوب بريد أو هاتف)</label>
+                <input id="email" name="email" type="email" autocomplete="email" aria-describedby="contact-method-help">
               </div>
               <div class="field">
-                <label for="tel" data-en="Tel. Number (optional)" data-ar="رقم الهاتف (اختياري)">رقم الهاتف (اختياري)</label>
-                <input id="tel" name="tel" type="tel" autocomplete="tel">
+                <label for="tel" data-en="Tel. Number (email or phone required)" data-ar="رقم الهاتف (مطلوب بريد أو هاتف)">رقم الهاتف (مطلوب بريد أو هاتف)</label>
+                <input id="tel" name="tel" type="tel" autocomplete="tel" aria-describedby="contact-method-help">
               </div>
             </div>
+            <p id="contact-method-help" style="color:var(--muted);font-size:.875rem;margin:-4px 0 12px;" data-en="Provide at least one valid email address or phone number so our team can send your quote." data-ar="يرجى إدخال بريد إلكتروني صحيح أو رقم هاتف واحد على الأقل ليتمكن فريقنا من إرسال عرض السعر.">يرجى إدخال بريد إلكتروني صحيح أو رقم هاتف واحد على الأقل ليتمكن فريقنا من إرسال عرض السعر.</p>
             <div class="row">
               <div class="field"><label for="product" data-en="Product and grade (required)" data-ar="المنتج والرتبة (مطلوب)">المنتج والرتبة (مطلوب)</label><input id="product" name="product" type="text" maxlength="160" required></div>
               <div class="field"><label for="quantity" data-en="Quantity and unit (required)" data-ar="الكمية ووحدة القياس (مطلوب)">الكمية ووحدة القياس (مطلوب)</label><input id="quantity" name="quantity" type="text" maxlength="100" aria-describedby="quantity-help" required><p id="quantity-help" style="color:var(--muted);font-size:.875rem;margin:6px 0 0;" data-en="Enter the weight in kg or tonnes. For bags, include the number of bags and the weight per bag." data-ar="اكتب الوزن بالكيلوجرام أو الطن. عند الطلب بالأكياس، اذكر عدد الأكياس ووزن الكيس الواحد.">اكتب الوزن بالكيلوجرام أو الطن. عند الطلب بالأكياس، اذكر عدد الأكياس ووزن الكيس الواحد.</p></div>
@@ -244,14 +245,14 @@
               <a id="wa-fallback" class="btn btn--wa" href="https://api.whatsapp.com/send?phone=201061130918" target="_blank" rel="noopener" data-en="Or send via WhatsApp" data-ar="أو أرسل عبر واتساب">أو أرسل عبر واتساب</a>
             </div>
             <p id="delivery-note"><span data-en="Your quote request is saved securely on our server with a unique Reference ID. Prices, stock, minimum order and delivery terms are confirmed by our team." data-ar="يُحفظ طلب عرض السعر بشكل آمن على خادمنا برقم مرجعي فريد. يؤكد فريقنا الأسعار والتوافر والحد الأدنى للطلب وشروط التسليم.">يُحفظ طلب عرض السعر بشكل آمن على خادمنا برقم مرجعي فريد. يؤكد فريقنا الأسعار والتوافر والحد الأدنى للطلب وشروط التسليم.</span> <a href="privacy.html">سياسة الخصوصية</a></p>
-            <noscript><p>يتطلب النموذج تفعيل JavaScript. يمكنك <a href="https://api.whatsapp.com/send?phone=201061130918">التواصل عبر واتساب مباشرة</a> أو الاتصال على <a href="tel:+201009577227">+20 100 957 7227</a>.</p></noscript>
+            <noscript><p>يتطلب النموذج تفعيل JavaScript. يمكنك <a href="https://api.whatsapp.com/send?phone=201061130918">التواصل عبر واتساب مباشرة</a> أو الاتصال على <a href="tel:+201111063939">+20 111 106 3939</a>.</p></noscript>
           </form>
         </div>
 
         <div class="contact-side reveal d1">
           <div class="contact-card">
             <div class="contact-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.9 15.9 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .6 3.6 1 1 0 0 1-.25 1z"/></svg></div>
-            <div><h3 data-en="Phone" data-ar="الهاتف">الهاتف</h3><a href="tel:+201009577227">01009577227</a></div>
+            <div><h3 data-en="Phone" data-ar="الهاتف">الهاتف</h3><a href="tel:+201111063939">01111063939</a></div>
           </div>
           <div class="contact-card">
             <div class="contact-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2z"/></svg></div>
@@ -313,7 +314,7 @@
         <div class="footer-col">
           <h4 data-en="Contact" data-ar="تواصل معنا">تواصل معنا</h4>
           <ul>
-            <li><a href="tel:+201009577227">&#128222; 01009577227</a></li>
+            <li><a href="tel:+201111063939">&#128222; 01111063939</a></li>
             <li><a href="https://api.whatsapp.com/send?phone=201061130918" target="_blank" rel="noopener">&#128172; +20 106 113 0918</a></li>
             <li><a href="mailto:info@ec-egypt.com">&#9993;&#65039; info@ec-egypt.com</a></li>
           </ul>
@@ -328,6 +329,6 @@
   <button class="to-top" aria-label="العودة للأعلى" data-aria-en="Back to top" data-aria-ar="العودة للأعلى"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8l6 6-1.4 1.4L12 10.8l-4.6 4.6L6 14z"/></svg></button>
 
 <script src="../js/measurement.min.js?v=20261220" defer></script>
-  <script src="../js/main.min.js?v=20261220" defer></script>
+  <script src="../js/main.min.js?v=20261221" defer></script>
 </body>
 </html>
