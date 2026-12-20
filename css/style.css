@@ -400,8 +400,10 @@ body.ec-consent-open .wa-float { opacity: 0; pointer-events: none; visibility: h
   100% { box-shadow:0 10px 26px rgba(37,211,102,.45), 0 0 0 0 rgba(37,211,102,0); }
 }
 @media (max-width:600px){
-  .hero .container { padding-block: var(--s-6) 92px; }
-  .hero__stats { margin-top: var(--s-5); gap: var(--s-3) var(--s-4); }
+  .hero .container { padding-block: var(--s-4) 76px; }
+  .hero p.lead { margin: var(--s-2) 0 var(--s-3); }
+  .hero__stats { margin-top: var(--s-4); gap: var(--s-2) var(--s-4); }
+  .hero__stat .n { font-size: 1.65rem; }
 }
 @media (max-width:480px){
   .wa-float { width:48px; height:48px; inset-block-end:16px; inset-inline-start:auto; inset-inline-end:16px; }
