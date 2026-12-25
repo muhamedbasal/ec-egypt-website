@@ -1,0 +1,38 @@
+﻿EC Egypt buyer preparation template — wholesale quote request
+Blank preparation aid only; not a quotation, order or supplier commitment.
+Download/edit is local only. No details are submitted automatically.
+Replace each blank; mark undecided buyer details PENDING.
+Leave supplier confirmations PENDING until received in writing.
+
+A. BUYER REQUEST — requested details, not confirmed supply
+Request reference: ____
+Request date and version: ____
+Buyer/company and reply contact (share only what is needed): ____
+Product and form (whole/split as relevant): ____
+Requested grade or size and intended use: ____
+Net quantity and unit (kg/tonnes; for bags add count and net kg/bag): ____
+Delivery city and country: ____
+Requested packaging: ____
+Requested timing; one-off or recurring schedule: ____
+Origin: required / preferred / open to alternatives: ____
+Buyer acceptance criteria, units and measurement method: ____
+Existing sample reference, if any: ____
+Required documents, if applicable: ____
+Alternatives that may be quoted separately: ____
+
+B. PLEASE CONFIRM IN THE WRITTEN OFFER
+Offered product, grade/size and origin: PENDING
+Offered lot reference; sample reference and link to lot: PENDING
+Availability, minimum order and offered net quantity: PENDING
+Confirmed specification and any departures from our request: PENDING
+Packing, net weight per pack and pack count: PENDING
+Currency, price unit, tax basis and total: PENDING
+Delivery destination, window and included/excluded charges: PENDING
+Payment terms, quote reference, date and validity: PENDING
+Applicable lot documents and any recurring supply arrangement: PENDING
+Outstanding questions and written evidence references: PENDING
+
+Review before sharing. Copy relevant details into:
+https://ec-egypt.com/contact.html#contact-form
+Compare received written offers:
+https://ec-egypt.com/supplier-comparison.html#supplier-worksheet
