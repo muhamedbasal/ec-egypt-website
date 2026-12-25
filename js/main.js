@@ -5,6 +5,7 @@
    ========================================================================= */
 (function () {
   "use strict";
+  if (!document.querySelector('link[href*="fonts.googleapis.com/css2"]:not(noscript *)')) { var gf = document.createElement('link'); gf.rel = 'stylesheet'; gf.href = 'https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap'; document.head.appendChild(gf); }
 
   /* ----------------------------------------------------------------
      LANGUAGE (EN / AR with RTL)
