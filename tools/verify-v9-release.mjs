@@ -154,5 +154,18 @@ assert.ok(htaccess.includes('Options -Indexes'));
 assert.ok(htaccess.includes('^api/_storage'));
 assert.ok(htaccess.includes("object-src 'none'"), '.htaccess must enforce strict CSP');
 assert.ok(htaccess.includes("frame-ancestors 'self'"), '.htaccess must enforce frame-ancestors');
+assert.ok(htaccess.includes('AddDefaultCharset UTF-8'), '.htaccess must set AddDefaultCharset UTF-8');
+
+for (const file of htmlFiles) {
+  const rel = path.relative(root, file).replace(/\\/g, '/');
+  const html = fs.readFileSync(file, 'utf8');
+  const bgImgs = [...html.matchAll(/<div class="(?:page-)?hero__bg">[\s\S]*?<img\b([^>]*)>/g)];
+  for (const m of bgImgs) {
+    assert.ok(m[1].includes('aria-hidden="true"'), `${rel} decorative hero__bg img must include aria-hidden="true"`);
+  }
+}
+
+const llmsRoot = fs.readFileSync(path.join(root, 'llms.txt'), 'utf8');
+assert.ok(llmsRoot.includes('https://ec-egypt.com/llms-full.txt'), 'llms.txt must link to llms-full.txt');
 
 console.log('ALL EC EGYPT V9 VERIFICATION CHECKS PASSED (21 HTML files, 20 sitemap URLs, JSON-LD, GA4, RFQ, .htaccess).');

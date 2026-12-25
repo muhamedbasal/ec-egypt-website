@@ -11,6 +11,7 @@
 - Service area: Egypt and surrounding countries
 - Languages: English and Arabic
 - Arabic summary: [llms-ar.txt](https://ec-egypt.com/llms-ar.txt)
+- Full knowledge base: [llms-full.txt](https://ec-egypt.com/llms-full.txt)
 - Handles export documentation on behalf of customers
 
 ## Products
