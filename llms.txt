@@ -7,7 +7,8 @@
 
 ## About
 - Name: Egyptian Canadian Company (EC)
-- Business: agricultural food trading — import and export of pulses and food commodities; supply to wholesalers and food manufacturers (distinct from unrelated non-food entities)
+- Location: New Damietta, Damietta, Egypt
+- Business: agricultural food trading — import and export of pulses and food commodities; sorting, grading, wholesale 25 / 50 kg packing, and lot-matched sample confirmation for wholesalers and food manufacturers (independent entity with official channels below)
 - Service area: Egypt and surrounding countries
 - Languages: English and Arabic
 - Arabic summary: [llms-ar.txt](https://ec-egypt.com/llms-ar.txt)

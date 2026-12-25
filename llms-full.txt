@@ -5,8 +5,9 @@
 
 ## 1. Company Identity & Scope
 - **Legal / Brand Name**: Egyptian Canadian Company (`EC`, `الشركة المصرية الكندية`)
+- **Location**: New Damietta, Damietta, Egypt (`دمياط الجديدة، دمياط، مصر`)
 - **Primary Domain**: `https://ec-egypt.com/` (Arabic: `https://ec-egypt.com/ar/`)
-- **Core Activity**: Importing, exporting, and wholesale supply of agricultural pulses and grains for wholesalers, food packers, and food manufacturers.
+- **Core Activity**: Importing, exporting, sorting, grading, wholesale `25 / 50 kg` packing, and lot-matched sample confirmation for agricultural pulses and grains serving wholesalers, food packers, and food manufacturers.
 - **Geographic Coverage**: Egypt and surrounding regional markets.
 - **Export Documentation**: Handled on behalf of customers to support delivery to end users in Egypt and neighboring countries.
 - **Official Contact Channels**:
